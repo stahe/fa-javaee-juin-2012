@@ -1,0 +1,1371 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/fa-javaee-juin-2012/bzrhy-mwrd-stfdh-dr-yn-snd.html">
+      
+      
+        <link rel="prev" href="mmry-lyhy-ykh-brnmh-jw.html">
+      
+      
+        <link rel="next" href="jpa--khlhy.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>3. ابزارهای مورد استفاده در این سند - مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish" class="md-header__button md-logo" aria-label="مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3. ابزارهای مورد استفاده در این سند
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="تغییر به حالت تاریک"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="تغییر به حالت تاریک" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="تغییر به حالت روشن"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="تغییر به حالت روشن" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/fa-javaee-juin-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish" class="md-nav__button md-logo" aria-label="مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/fa-javaee-juin-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خوش آمدید
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mqdmh.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. مقدمه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mmry-lyhy-ykh-brnmh-jw.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. معماری لایه‌ای یک برنامهٔ جاوا
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. ابزارهای مورد استفاده در این سند
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="bzrhy-mwrd-stfdh-dr-yn-snd.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. ابزارهای مورد استفاده در این سند
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31-maven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Maven
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1. Maven">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#311" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.1. مقدمه
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#312" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.2. اجرای پروژه
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#313-maven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.3. سیستم فایل یک پروژه Maven
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#314-maven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.4. انبار محلی Maven
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#315-maven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.5. جستجوی یک آرتیفکت با Maven
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="jpa--khlhy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. JPA : خلاصه‌ای
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-1-mmry-spryng--jpa.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. نسخهٔ ۱: معماری اسپرینگ / JPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-2-mmry-openejb--jpa.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. نسخهٔ ۲: معماری OpenEJB / JPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-3-ntql-brnmh-pam-bh-srwr-brnmh-glassfish.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. نسخه ۳: انتقال برنامه PAM به سرور برنامه GlassFish
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-4---khlyntsrwr-dr-mmry-srwys-wb.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. نسخهٔ ۴ – کلاینت/سرور در معماری سرویس وب
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mqdmhy-br-java-server-faces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. مقدمه‌ای بر Java Server Faces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-5---brnmh-wb-pam--jsf.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. نسخه ۵ – برنامه وب PAM / JSF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-6---dm-lyh-wb-dr-mmry-shlyh-jsf--ejb.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. نسخهٔ ۶ – ادغام لایهٔ وب در معماری سه‌لایه JSF / EJB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-7---plykhyshn-wb-chndnmychndfhy-pam.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. نسخه ۷ – اپلیکیشن وب چندنمای/چندصفحه‌ای PAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-8-ntql-brnmh-bh-my-springtomcat.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. نسخه ۸: انتقال برنامه به محیط Spring/Tomcat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-9-pydhszy-lyh-wb-b-primefaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. نسخه ۹: پیاده‌سازی لایه وب با PrimeFaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading2816851991350288" name="refheading2816851991350288" class="odt-bookmark-anchor"></span></p>
+<h1 id="3">3. <span style="color: #365f91">ابزارهای مورد استفاده در این سند</span></h1>
+<p>مثال‌های این سند با استفاده از ابزارهای زیر آزمایش شده‌اند:</p>
+<ul>
+  <li>نسخه‌های <bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi> از ۶.۸ تا ۷.۱.۲. نصب <bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi> در [<a href="https://stahe.github.io/fa-jsf2-pf-pfm-juin-2012/"><bdi dir="ltr" class="odt-ltr-term">ref3</bdi></a>] در بخش ۱.۳.۱ توضیح داده شده است.
+  </li>
+  <li><bdi dir="ltr" class="odt-ltr-term">Wampserver</bdi> نسخهٔ ۲.۲. نصب <bdi dir="ltr" class="odt-ltr-term">WampServer</bdi> در [<a href="https://stahe.github.io/fa-jsf2-pf-pfm-juin-2012/"><bdi dir="ltr" class="odt-ltr-term">ref3</bdi></a>]، بخش ۱.۳.۳ توضیح داده شده است؛
+  </li>
+  <li><bdi dir="ltr" class="odt-ltr-term">Maven</bdi> در <bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi> یکپارچه شده است. اکنون این ابزار را شرح خواهیم داد.
+  </li>
+</ul>
+
+<p><span id="refheading2816871991350288" name="refheading2816871991350288" class="odt-bookmark-anchor"></span></p>
+<h2 id="31-maven">3.1. <span style="color: #4f81bd"><bdi dir="ltr" class="odt-ltr-term">Maven</bdi></span></h2>
+<p><span id="refheading2816891991350288" name="refheading2816891991350288" class="odt-bookmark-anchor"></span></p>
+<h3 id="311">3.1.1. <span style="color: #4f81bd">مقدمه</span></h3>
+<p><bdi dir="ltr" class="odt-ltr-term">Maven</bdi> در <bdi dir="ltr" class="odt-ltr-term">URL</bdi> [<bdi dir="ltr" class="odt-ltr-term">http://maven.apache.org/index.html</bdi> ] در دسترس است. به گفتهٔ سازندگان آن:</p>
+<p>هدف اصلی <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> این است که به یک توسعه‌دهنده امکان دهد تا در کوتاه‌ترین زمان ممکن وضعیت کامل یک پروژه توسعه را درک کند. برای دستیابی به این هدف، چندین حوزه کلیدی وجود دارد که <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> قصد دارد به آن‌ها بپردازد:</p>
+<ul>
+  <li>ساده کردن فرآیند ساخت
+  </li>
+  <li>ارائه یک سیستم ساخت استاندارد
+  </li>
+  <li>ارائه اطلاعات پروژه با کیفیت بالا
+  </li>
+  <li>ارائه دستورالعمل‌هایی برای بهترین شیوه‌های توسعه
+  </li>
+  <li>فراهم کردن گذار یکپارچه به ویژگی‌های جدید
+  </li>
+</ul>
+
+<p><bdi dir="ltr" class="odt-ltr-term">Maven</bdi> در <bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi> ادغام شده است و ما قصد داریم از آن تنها برای یکی از قابلیت‌هایش استفاده کنیم: مدیریت کتابخانه‌های پروژه. این کتابخانه‌ها شامل تمامی آرشیوهای <bdi dir="ltr" class="odt-ltr-term">jars</bdi> هستند که باید در دایرکتوری <bdi dir="ltr" class="odt-ltr-term">Classpath</bdi> پروژه قرار گیرند. ممکن است تعداد زیادی از آن‌ها وجود داشته باشد. برای مثال، پروژه‌های آیندهٔ ما از <bdi dir="ltr" class="odt-ltr-term">Hibernate ORM</bdi> (نقشه‌بردار شیء–رابطه‌ای) استفاده خواهند کرد. این <bdi dir="ltr" class="odt-ltr-term">ORM</bdi> شامل ده‌ها آرشیو jar است. مزیت <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> این است که ما را از دانستن همه آنها بی‌نیاز می‌کند. ما فقط باید در پروژه خود مشخص کنیم که به <bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi> نیاز داریم و تمام اطلاعات لازم برای یافتن آرشیو اصلی این <bdi dir="ltr" class="odt-ltr-term">ORM</bdi> را فراهم کنیم. سپس <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> تمام کتابخانه‌های مورد نیاز <bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi> را نیز دانلود می‌کند. این‌ها به عنوان وابستگی‌های <bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi> شناخته می‌شوند. یک کتابخانه مورد نیاز <bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi> ممکن است خود به آرشیوهای دیگری وابسته باشد. این‌ها نیز دانلود خواهند شد. تمام این کتابخانه‌ها در پوشه‌ای به نام مخزن محلی <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> قرار می‌گیرند.</p>
+<p>یک پروژه <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> به راحتی قابل اشتراک‌گذاری است. اگر آن را از یک کامپیوتر به کامپیوتر دیگر منتقل کنید و وابستگی‌های پروژه در مخزن محلی کامپیوتر جدید موجود نباشند، دانلود خواهند شد.</p>
+<p><bdi dir="ltr" class="odt-ltr-term">Maven</bdi> می‌تواند به تنهایی یا در یک محیط توسعه یکپارچه (<bdi dir="ltr" class="odt-ltr-term">IDE</bdi>) مانند <bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi> یا <bdi dir="ltr" class="odt-ltr-term">Eclipse</bdi> ادغام شود.</p>
+<p><span id="refheading99631454977699" name="refheading99631454977699" class="odt-bookmark-anchor"></span>بیایید یک پروژه <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> در <bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi> ایجاد کنیم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000006BA000001C16218D84F.png" width="680" height="177" style="display:inline-block; margin:4px;width:17.999cm;height:4.694cm;" class="odt-zoomable" data-zoom-src="images/10000000000006BA000001C16218D84F.png" /></td></tr></table>
+
+<ul>
+  <li>در [1]، یک پروژه جدید ایجاد کنید،
+  </li>
+  <li>در [2]، دسته‌بندی [<bdi dir="ltr" class="odt-ltr-term">Maven</bdi>] و نوع پروژه [<bdi dir="ltr" class="odt-ltr-term">Java Application</bdi>] را انتخاب کنید،
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000007A300000285390C8C74.png" width="680" height="224" style="display:inline-block; margin:4px;width:17.999cm;height:5.937cm;" class="odt-zoomable" data-zoom-src="images/10000000000007A300000285390C8C74.png" /></td></tr></table>
+
+<ul>
+  <li>در [3]، پوشهٔ والد برای پوشهٔ پروژهٔ جدید را مشخص کنید،
+  </li>
+  <li>در [4]، نام پروژه را وارد کنید،
+  </li>
+  <li>در [5]، پروژهٔ تولیدشده.
+  </li>
+</ul>
+
+<p>اجزای پروژه را بررسی کرده و نقش هر یک را توضیح دهید.</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000001CA00000180F878D1CB.png" width="229" height="192" style="display:inline-block; margin:4px;width:6.059cm;height:5.08cm;" class="odt-zoomable" data-zoom-src="images/10000000000001CA00000180F878D1CB.png" /></td></tr></table>
+
+<ul>
+  <li>در [1]: شاخه‌های مختلف پروژه:
+    <ul>
+      <li>[<bdi dir="ltr" class="odt-ltr-term">Source packages</bdi>]: کلاس‌های جاوا پروژه؛
+      </li>
+      <li>[<bdi dir="ltr" class="odt-ltr-term">Test packages</bdi>]: کلاس‌های تست پروژه؛
+      </li>
+      <li>[<bdi dir="ltr" class="odt-ltr-term">Dependencies</bdi>]: آرشیوهای .jar مورد نیاز برای پروژه که توسط <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> مدیریت می‌شوند؛
+      </li>
+      <li>[<bdi dir="ltr" class="odt-ltr-term">Test Dependencies</bdi>]: آرشیوهای .jar مورد نیاز برای تست‌های پروژه که توسط <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> مدیریت می‌شوند؛
+      </li>
+      <li>[<bdi dir="ltr" class="odt-ltr-term">Java Dependencies</bdi>]: آرشیوهای .jar مورد نیاز پروژه که توسط <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> مدیریت نمی‌شوند؛
+      </li>
+      <li>[<bdi dir="ltr" class="odt-ltr-term">Project Files</bdi>]: فایل‌های پیکربندی <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> و <bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi>؛
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002010000012997DAE6A6.png" width="257" height="149" style="display:inline-block; margin:4px;width:6.787cm;height:3.93cm;" class="odt-zoomable" data-zoom-src="images/10000000000002010000012997DAE6A6.png" /></td></tr></table>
+
+<ul>
+  <li>در [3]، شاخه [<bdi dir="ltr" class="odt-ltr-term">Source Packages</bdi>]،
+  </li>
+</ul>
+
+<p>این شاخه حاوی کد منبع کلاس‌های جاوا پروژه است. <bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi> یک کلاس پیش‌فرض ایجاد کرده است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> istia.st.mvexemple;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">/**</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> * Hello world!</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> * </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> App {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> main(String[] args) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        System.out.println(</span><span style="color:#2a00ff">&quot;Hello World!&quot;</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000023B000001DA33128D4F.png" width="286" height="237" style="display:inline-block; margin:4px;width:7.555cm;height:6.271cm;" class="odt-zoomable" data-zoom-src="images/100000000000023B000001DA33128D4F.png" /></td></tr></table>
+
+<ul>
+  <li>در [4]، شاخه [<bdi dir="ltr" class="odt-ltr-term">Test Packages</bdi>]، که حاوی کد منبع کلاس‌های تست پروژه است،
+  </li>
+  <li>در [5]، کتابخانه ۳.۸ <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> که برای اجرای تست‌ها مورد نیاز است،
+  </li>
+</ul>
+
+<p><bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi> یک کلاس پیش‌فرض ایجاد کرده است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> istia.st.mvexemple;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> junit.framework.Test;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> junit.framework.TestCase;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> junit.framework.TestSuite;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">/**</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> * Unit test for simple App.</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> AppTest </span><span style="font-weight:bold;color:#7f0055">extends</span><span style="color:#000000"> TestCase {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     * Create the test case</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     * </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#3f5fbf">     * </span><span style="font-weight:bold;color:#7f9fbf">@param</span><span style="color:#3f5fbf"> testName</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     *          name of the test case</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> AppTest(String testName) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000">(testName);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#3f5fbf">     * </span><span style="font-weight:bold;color:#7f9fbf">@return</span><span style="color:#3f5fbf"> the suite of tests being tested</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> Test suite() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> TestSuite(AppTest.</span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#3f5fbf">/**</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#3f5fbf">     * Rigourous Test :</span><span style="color:#7f7f9f">-</span><span style="color:#3f5fbf">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">     */</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> testApp() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        assertTrue(</span><span style="font-weight:bold;color:#7f0055">true</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>این یک تست <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> نسخه ۳.۸ است. ما بعداً از تست‌های <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> نسخه ۴.x استفاده خواهیم کرد.</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000001BB00000187E9483491.png" width="222" height="196" style="display:inline-block; margin:4px;width:5.861cm;height:5.173cm;" class="odt-zoomable" data-zoom-src="images/10000000000001BB00000187E9483491.png" /></td></tr></table>
+
+<ul>
+  <li>در [6]، شاخه [<bdi dir="ltr" class="odt-ltr-term">Dependencies</bdi>] در اینجا خالی است،
+  </li>
+</ul>
+
+<p>این شاخه تمام کتابخانه‌های مورد نیاز پروژه را که توسط <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> مدیریت می‌شوند، نمایش می‌دهد. تمام کتابخانه‌های فهرست شده در اینجا به طور خودکار توسط <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> دانلود می‌شوند. به همین دلیل است که یک پروژه <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> به دسترسی به اینترنت نیاز دارد. کتابخانه‌های دانلود شده به صورت محلی ذخیره خواهند شد. اگر پروژه دیگری به کتابخانه‌ای نیاز داشته باشد که از قبل به صورت محلی موجود است، آن کتابخانه دانلود نخواهد شد. در ادامه خواهیم دید که این فهرست کتابخانه‌ها و همچنین مخازنی که در آن‌ها یافت می‌شوند، در فایل پیکربندی پروژه <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> تعریف شده‌اند.</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000001D9000001875A238B9C.png" width="237" height="196" style="display:inline-block; margin:4px;width:6.258cm;height:5.173cm;" class="odt-zoomable" data-zoom-src="images/10000000000001D9000001875A238B9C.png" /></td></tr></table>
+
+<ul>
+  <li>در [7]، کتابخانه‌هایی که پروژه به آنها نیاز دارد اما توسط <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> مدیریت نمی‌شوند،
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000022100000199FA529CF0.png" width="273" height="205" style="display:inline-block; margin:4px;width:7.211cm;height:5.412cm;" class="odt-zoomable" data-zoom-src="images/100000000000022100000199FA529CF0.png" /></td></tr></table>
+
+<ul>
+  <li>در [7]، فایل پیکربندی پروژه <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> [<bdi dir="ltr" class="odt-ltr-term">pom.xml</bdi>]. <bdi dir="ltr" class="odt-ltr-term">POM</bdi> مخفف مدل شیء پروژه است. ما باید مستقیماً این فایل را ویرایش کنیم.
+  </li>
+</ul>
+
+<p>فایل تولیدشده [<bdi dir="ltr" class="odt-ltr-term">pom.xml</bdi>] به شرح زیر است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project</span> <span style="color:#7f007f">xmlns</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot;</span> <span style="color:#7f007f">xmlns:xsi</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#7f007f">xsi:schemaLocation</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span><span style="color:#000000">4.0.0</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">istia.st</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-exemple</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">1.0-SNAPSHOT</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">packaging</span><span style="color:#008080">&gt;</span><span style="color:#000000">jar</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">packaging</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-exemple</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &lt;url&gt;http://maven.apache.org&lt;/url&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">properties</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project.build.sourceEncoding</span><span style="color:#008080">&gt;</span><span style="color:#000000">UTF-8</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project.build.sourceEncoding</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">properties</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">junit</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">junit</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">3.8.1</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">scope</span><span style="color:#008080">&gt;</span><span style="color:#000000">test</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">scope</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project</span><span style="color:#008080">&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li>خطوط ۵ تا ۸، شیء جاوا (محصول) را که توسط پروژه <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> ایجاد می‌شود، تعریف می‌کنند. این اطلاعات از جادوگری که هنگام ایجاد پروژه استفاده می‌شود، به دست می‌آید:
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000035800000224D7ECA1C9.png" width="428" height="274" style="display:inline-block; margin:4px;width:11.324cm;height:7.25cm;" class="odt-zoomable" data-zoom-src="images/100000000000035800000224D7ECA1C9.png" /></td></tr></table>
+
+<p>یک شیء <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> با چهار ویژگی تعریف می‌شود:</p>
+<ul>
+  <li>[<bdi dir="ltr" class="odt-ltr-term">groupId</bdi>]: اطلاعاتی که شبیه نام یک بسته است. بنابراین، کتابخانه‌های فریم‌ورک <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> دارای <bdi dir="ltr" class="odt-ltr-term">groupId</bdi>=<bdi dir="ltr" class="odt-ltr-term">org.springframework</bdi> هستند، در حالی که کتابخانه‌های فریم‌ورک <bdi dir="ltr" class="odt-ltr-term">QZXW2HTML</bdi> دارای <bdi dir="ltr" class="odt-ltr-term">JSF</bdi>=<bdi dir="ltr" class="odt-ltr-term">groupId</bdi>=<bdi dir="ltr" class="odt-ltr-term">javax.faces</bdi> هستند،
+  </li>
+  <li>[<bdi dir="ltr" class="odt-ltr-term">artifactId</bdi>]: نام شیء <bdi dir="ltr" class="odt-ltr-term">Maven.</bdi> در گروه [<bdi dir="ltr" class="odt-ltr-term">org.springframework</bdi>]، بنابراین موارد زیر را در <bdi dir="ltr" class="odt-ltr-term">artifactId</bdi> می‌یابیم: <bdi dir="ltr" class="odt-ltr-term">spring-context</bdi>، <bdi dir="ltr" class="odt-ltr-term">spring-core</bdi>، <bdi dir="ltr" class="odt-ltr-term">spring-beans</bdi>، ... در گروه [<bdi dir="ltr" class="odt-ltr-term">javax.faces</bdi>]، ما <bdi dir="ltr" class="odt-ltr-term">artifactId</bdi> و <bdi dir="ltr" class="odt-ltr-term">jsf-api</bdi>, را می‌یابیم
+  </li>
+  <li>[<bdi dir="ltr" class="odt-ltr-term">version</bdi>]: شماره نسخهٔ آرتیفکت <bdi dir="ltr" class="odt-ltr-term">Maven.</bdi> بنابراین، آرتیفکت <bdi dir="ltr" class="odt-ltr-term">org.springframework.spring-core</bdi> نسخه‌های زیر را دارد: 2.5.4، 2.5.5، 2.5.6، <bdi dir="ltr" class="odt-ltr-term">2.5.6.SECO1</bdi>، ...
+  </li>
+  <li>[<bdi dir="ltr" class="odt-ltr-term">packaging</bdi>]: قالب آرتفکت، که معمولاً war یا jar است.
+  </li>
+</ul>
+
+<p>پروژه <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> ما یک [jar] (خط ۸) را در گروه [<bdi dir="ltr" class="odt-ltr-term">istia.st</bdi>] (خط ۵) تولید خواهد کرد، با نام [<bdi dir="ltr" class="odt-ltr-term">mv-exemple</bdi>] (خط ۶) و با نسخه [<bdi dir="ltr" class="odt-ltr-term">1.0-SNAPSHOT</bdi>] (خط ۷). این چهار مورد اطلاعات باید به‌طور یکتا یک آرتیفکت <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> را شناسایی کنند.</p>
+<p>خطوط 17–24 وابستگی‌های <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> پروژه را فهرست می‌کنند، یعنی فهرست کتابخانه‌های مورد نیاز پروژه. هر کتابخانه با چهار مورد اطلاعات تعریف می‌شود (<bdi dir="ltr" class="odt-ltr-term">groupId</bdi>، <bdi dir="ltr" class="odt-ltr-term">artifactId</bdi>، نسخه، بسته‌بندی). وقتی ورودی <bdi dir="ltr" class="odt-ltr-term">packaging</bdi> وجود ندارد، مانند اینجا، از <strong><bdi dir="ltr" class="odt-ltr-term">JAR</bdi></strong> <bdi dir="ltr" class="odt-ltr-term">packaging</bdi> استفاده می‌شود. یک اطلاعات دیگر اضافه شده است: <strong>«<bdi dir="ltr" class="odt-ltr-term">scope</bdi>»</strong> که مشخص می‌کند در کدام مراحل چرخهٔ عمر پروژه به کتابخانه نیاز است. مقدار پیش‌فرض <strong>«<bdi dir="ltr" class="odt-ltr-term">compile</bdi>»</strong> است که نشان می‌دهد کتابخانه هم برای کامپایل و هم برای اجرا لازم است. مقدار <strong>«<bdi dir="ltr" class="odt-ltr-term">test</bdi>»</strong> به این معنی است که کتابخانه در حین تست پروژه مورد نیاز است. این مورد در اینجا برای کتابخانه <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> نسخه ۳.۸.۱ صدق می‌کند. اگر این کتابخانه در مخزن محلی ایستگاه کاری موجود نباشد، دانلود می‌شود.</p>
+<p><span id="refheading1433261675182081" name="refheading1433261675182081" class="odt-bookmark-anchor"></span></p>
+<h3 id="312">3.1.2. <span style="color: #4f81bd">اجرای پروژه</span></h3>
+<p>ما پروژه را اجرا می‌کنیم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000006250000026DEC9E345D.png" width="680" height="269" style="display:inline-block; margin:4px;width:17.999cm;height:7.105cm;" class="odt-zoomable" data-zoom-src="images/10000000000006250000026DEC9E345D.png" /></td></tr></table>
+
+<p>در [1]، پروژه <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> ساخته شده و سپس به‌عنوان [1] اجرا می‌شود. لاگ‌های کنسول <bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi> به شرح زیر است:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#__codelineno-0-15">15</a></span>
+<span class="normal"><a href="#__codelineno-0-16">16</a></span>
+<span class="normal"><a href="#__codelineno-0-17">17</a></span>
+<span class="normal"><a href="#__codelineno-0-18">18</a></span>
+<span class="normal"><a href="#__codelineno-0-19">19</a></span>
+<span class="normal"><a href="#__codelineno-0-20">20</a></span>
+<span class="normal"><a href="#__codelineno-0-21">21</a></span>
+<span class="normal"><a href="#__codelineno-0-22">22</a></span>
+<span class="normal"><a href="#__codelineno-0-23">23</a></span>
+<span class="normal"><a href="#__codelineno-0-24">24</a></span>
+<span class="normal"><a href="#__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#__codelineno-0-29">29</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>Scanning for projects...
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>...
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>------------------------------------------------------------------------
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>Building mv-exemple 1.0-SNAPSHOT
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>------------------------------------------------------------------------
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a>[resources:resources]
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a>[debug] execute contextualize
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a>Using &#39;UTF-8&#39; encoding to copy filtered resources.
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a>skip non existing resourceDirectory D:\data\istia-1112\netbeans\glassfish\mv-pam\00\mv-exemple\src\main\resources
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a>[compiler:compile]
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a>Compiling 1 source file to D:\data\istia-1112\netbeans\glassfish\mv-pam\00\mv-exemple\target\classes
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a>
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a>[exec:exec]
+<a id="__codelineno-0-17" name="__codelineno-0-17"></a>Downloading: http://repo.maven.apache.org/maven2/org/apache/commons/commons-exec/1.0.1/QZXW2HTMLCY29tbW9ucy-leGVjLTEuMC4xLnBvbQZQX
+<a id="__codelineno-0-18" name="__codelineno-0-18"></a>
+<a id="__codelineno-0-19" name="__codelineno-0-19"></a>Downloaded: http://repo.maven.apache.org/maven2/org/apache/commons/commons-exec/1.0.1/commons-exec-1.0.1.pom (8 KB در 113.5 KB/ثانیه)
+<a id="__codelineno-0-20" name="__codelineno-0-20"></a>Downloading: http://repo.maven.apache.org/maven2/org/apache/commons/commons-exec/1.0.1/QZXW2HTMLCY29tbW9ucy-leGVjLTEuMC4xLmphcgZQX
+<a id="__codelineno-0-21" name="__codelineno-0-21"></a>
+<a id="__codelineno-0-22" name="__codelineno-0-22"></a>Downloaded: http://repo.maven.apache.org/maven2/org/apache/commons/commons-exec/1.0.1/QZXW2HTMLCY29tbW9ucy-leGVjLTEuMC4xLmphcgZQX (49 KB در 763.6 KB/ثانیه)
+<a id="__codelineno-0-23" name="__codelineno-0-23"></a>Hello World!
+<a id="__codelineno-0-24" name="__codelineno-0-24"></a>------------------------------------------------------------------------
+<a id="__codelineno-0-25" name="__codelineno-0-25"></a>BUILD SUCCESS
+<a id="__codelineno-0-26" name="__codelineno-0-26"></a>------------------------------------------------------------------------
+<a id="__codelineno-0-27" name="__codelineno-0-27"></a>Total time: 4.040s
+<a id="__codelineno-0-28" name="__codelineno-0-28"></a>Finished at: Thu Jun 21 10:10:40 CEST 2012
+<a id="__codelineno-0-29" name="__codelineno-0-29"></a>Final Memory: 13M/122M
+</code></pre></div></td></tr></table></div>
+<p>نتیجه در خط ۲۳ است. می‌بینیم که حتی در این مورد ساده، <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> برخی وابستگی‌ها را دانلود کرده است (خطوط ۱۷ و ۲۰).</p>
+<p><span id="refheading1433281675182081" name="refheading1433281675182081" class="odt-bookmark-anchor"></span></p>
+<h3 id="313-maven">3.1.3. <span style="color: #4f81bd">سیستم فایل یک پروژه <bdi dir="ltr" class="odt-ltr-term">Maven</bdi></span></h3>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000754000002E748365BA1.png" width="680" height="269" style="display:inline-block; margin:4px;width:17.999cm;height:7.128cm;" class="odt-zoomable" data-zoom-src="images/1000000000000754000002E748365BA1.png" /></td></tr></table>
+
+<ul>
+  <li>[1]: سیستم فایل پروژه در زبانه [<bdi dir="ltr" class="odt-ltr-term">Files</bdi>] قرار دارد،
+  </li>
+  <li>[2]: کد منبع جاوا در پوشه [<bdi dir="ltr" class="odt-ltr-term">src / main / java</bdi>] قرار دارد،
+  </li>
+  <li>[3]: منابع تست جاوا در پوشه [<bdi dir="ltr" class="odt-ltr-term">src / test / java</bdi>] قرار دارند،
+  </li>
+  <li>[4]: پوشه [<bdi dir="ltr" class="odt-ltr-term">target</bdi>] توسط ساخت پروژه ایجاد شده است،
+  </li>
+  <li>[5]: در اینجا، ساخت پروژه یک آرشیو به نام [<bdi dir="ltr" class="odt-ltr-term">mv-exemple-1.0-SNAPSHOT.jar</bdi>] ایجاد کرده است.
+  </li>
+</ul>
+
+<p><span id="refheading1433341675182081" name="refheading1433341675182081" class="odt-bookmark-anchor"></span></p>
+<h3 id="314-maven">3.1.4. <span style="color: #4f81bd">انبار محلی <bdi dir="ltr" class="odt-ltr-term">Maven</bdi></span></h3>
+<p>ما اشاره کردیم که <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> وابستگی‌های مورد نیاز پروژه را دانلود کرده و آن‌ها را به‌صورت محلی ذخیره می‌کند. شما می‌توانید این مخزن محلی را بررسی کنید:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000007A70000043F4F3E10B8.png" width="680" height="377" style="display:inline-block; margin:4px;width:17.999cm;height:9.987cm;" class="odt-zoomable" data-zoom-src="images/10000000000007A70000043F4F3E10B8.png" /></td></tr></table>
+
+<ul>
+  <li>در [1]، گزینه [<bdi dir="ltr" class="odt-ltr-term">Window / Other / Maven Repository Browser</bdi>] را انتخاب کنید،
+  </li>
+  <li>در [2]، یک برگه با برچسب [<bdi dir="ltr" class="odt-ltr-term">Maven Repositories</bdi>] باز می‌شود،
+  </li>
+  <li>در [3]، دو شاخه وجود دارد، یکی برای مخزن محلی و دیگری برای مخزن مرکزی. شاخه دوم بسیار بزرگ است. برای مشاهده محتویات آن، باید نمایه آن [4] را به‌روزرسانی کنید. این به‌روزرسانی چندین ده دقیقه طول می‌کشد.
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000815000002BA0D37DF31.png" width="680" height="229" style="display:inline-block; margin:4px;width:17.999cm;height:6.071cm;" class="odt-zoomable" data-zoom-src="images/1000000000000815000002BA0D37DF31.png" /></td></tr></table>
+
+<ul>
+  <li>در [5]، کتابخانه‌های مخزن محلی،
+  </li>
+  <li>در [6]، شاخه‌ای به نام [<bdi dir="ltr" class="odt-ltr-term">istia.st</bdi>] خواهید یافت که با [<bdi dir="ltr" class="odt-ltr-term">groupId</bdi>] در پروژه ما مطابقت دارد،
+  </li>
+  <li>در [7]، می‌توانید به ویژگی‌های مخزن محلی دسترسی پیدا کنید،
+  </li>
+  <li>در [8]، ما مسیر مخزن محلی را داریم. دانستن این موضوع مفید است زیرا گاهی اوقات (به ندرت) <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> دیگر از آخرین نسخه پروژه استفاده نمی‌کند. شما تغییراتی ایجاد می‌کنید و می‌بینید که این تغییرات منعکس نمی‌شوند. سپس می‌توانید به‌صورت دستی شاخه‌ای را که در مخزن محلی مربوط به [<bdi dir="ltr" class="odt-ltr-term">groupId</bdi>] ما است، حذف کنید. این کار <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> را مجبور می‌کند تا شاخه را از آخرین نسخه پروژه دوباره ایجاد کند.
+  </li>
+</ul>
+
+<p><span id="refheading1433361675182081" name="refheading1433361675182081" class="odt-bookmark-anchor"></span></p>
+<h3 id="315-maven">3.1.5. <span style="color: #4f81bd">جستجوی یک آرتیفکت با <bdi dir="ltr" class="odt-ltr-term">Maven</bdi></span></h3>
+<p>حال بیاموزیم چگونه با استفاده از <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> یک آرتیفکت را جستجو کنیم. بیایید با لیست وابستگی‌های فعلی برای فایل [<bdi dir="ltr" class="odt-ltr-term">pom.xml</bdi>] شروع کنیم:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project</span> <span style="color:#7f007f">xmlns</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot;</span> <span style="color:#7f007f">xmlns:xsi</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#7f007f">xsi:schemaLocation</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span><span style="color:#000000">4.0.0</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">istia.st</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-exemple</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">1.0-SNAPSHOT</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">packaging</span><span style="color:#008080">&gt;</span><span style="color:#000000">jar</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">packaging</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-exemple</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &lt;url&gt;http://maven.apache.org&lt;/url&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">properties</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project.build.sourceEncoding</span><span style="color:#008080">&gt;</span><span style="color:#000000">UTF-8</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project.build.sourceEncoding</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">properties</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">junit</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">junit</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">3.8.1</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">scope</span><span style="color:#008080">&gt;</span><span style="color:#000000">test</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">scope</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project</span><span style="color:#008080">&gt;</span></span></span>
+</code></pre></div>
+
+<p>خطوط 17 تا 23 وابستگی‌ها را تعریف می‌کنند که قرار است برای استفاده از جدیدترین نسخه‌های کتابخانه‌ها آن‌ها را تغییر دهیم.</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002860000020878CB0B77.png" width="323" height="260" style="display:inline-block; margin:4px;width:8.546cm;height:6.879cm;" class="odt-zoomable" data-zoom-src="images/10000000000002860000020878CB0B77.png" /></td></tr></table>
+
+<p>ابتدا وابستگی‌های فعلی [1] را حذف می‌کنیم. سپس فایل [<bdi dir="ltr" class="odt-ltr-term">pom.xml</bdi>] به صورت زیر اصلاح می‌شود:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project</span> <span style="color:#7f007f">xmlns</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot;</span> <span style="color:#7f007f">xmlns:xsi</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#7f007f">xsi:schemaLocation</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span><span style="color:#000000">4.0.0</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">istia.st</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-exemple</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">1.0-SNAPSHOT</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">packaging</span><span style="color:#008080">&gt;</span><span style="color:#000000">jar</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">packaging</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-exemple</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &lt;url&gt;http://maven.apache.org&lt;/url&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">properties</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project.build.sourceEncoding</span><span style="color:#008080">&gt;</span><span style="color:#000000">UTF-8</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project.build.sourceEncoding</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">properties</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;&lt;/</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project</span><span style="color:#008080">&gt;</span></span></span>
+</code></pre></div>
+
+<p>در خط ۱۷، وابستگی حذف‌شده دیگر در [<bdi dir="ltr" class="odt-ltr-term">pom.xml</bdi>] دیده نمی‌شود. اکنون بیایید آن را در مخازن <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> جستجو کنیم.</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000082E000001D4BB7B95DB.png" width="680" height="152" style="display:inline-block; margin:4px;width:17.999cm;height:4.022cm;" class="odt-zoomable" data-zoom-src="images/100000000000082E000001D4BB7B95DB.png" /></td></tr></table>
+
+<ul>
+  <li>در [1]، یک وابستگی به پروژه اضافه می‌شود؛
+  </li>
+  <li>در [2]، باید جزئیات مربوط به آرتیفکت مورد جستجو (<bdi dir="ltr" class="odt-ltr-term">groupId</bdi>، <bdi dir="ltr" class="odt-ltr-term">artifactId</bdi>، نسخه، بسته‌بندی (نوع) و دامنه) را مشخص کنیم. ما با مشخص کردن [<bdi dir="ltr" class="odt-ltr-term">groupId</bdi>] [3] شروع می‌کنیم،
+  </li>
+  <li>در [4]، ما [<bdi dir="ltr" class="odt-ltr-term">espace</bdi>] را تایپ می‌کنیم تا فهرست آثار ممکن را نمایش دهیم. در اینجا، [<bdi dir="ltr" class="odt-ltr-term">junit</bdi>] و [<bdi dir="ltr" class="odt-ltr-term">jnit-dep</bdi>]. ما [<bdi dir="ltr" class="odt-ltr-term">junit</bdi>] را انتخاب می‌کنیم،
+  </li>
+  <li>سپس [5]؛ با دنبال کردن همان رویه، جدیدترین نسخه را انتخاب می‌کنیم. نوع بسته‌بندی jar, است
+  </li>
+  <li>و [6]؛ ما دامنه <b>«<bdi dir="ltr" class="odt-ltr-term">test</bdi>»</b> را انتخاب می‌کنیم تا نشان دهیم وابستگی تنها برای تست مورد نیاز است.
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000206000001D16C4BB7E2.png" width="259" height="233" style="display:inline-block; margin:4px;width:6.853cm;height:6.152cm;" class="odt-zoomable" data-zoom-src="images/1000000000000206000001D16C4BB7E2.png" /></td></tr></table>
+
+<p>در [6] وابستگی‌های افزوده شده در پروژه ظاهر می‌شوند. فایل [<bdi dir="ltr" class="odt-ltr-term">pom.xml</bdi>] این تغییرات را منعکس می‌کند:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project</span> <span style="color:#7f007f">xmlns</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot;</span> <span style="color:#7f007f">xmlns:xsi</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#7f007f">xsi:schemaLocation</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span><span style="color:#000000">4.0.0</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">istia.st</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-exemple</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">1.0-SNAPSHOT</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">packaging</span><span style="color:#008080">&gt;</span><span style="color:#000000">jar</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">packaging</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-exemple</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &lt;url&gt;http://maven.apache.org&lt;/url&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">properties</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project.build.sourceEncoding</span><span style="color:#008080">&gt;</span><span style="color:#000000">UTF-8</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project.build.sourceEncoding</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">properties</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">junit</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">junit</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">4.10</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">scope</span><span style="color:#008080">&gt;</span><span style="color:#000000">test</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">scope</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">type</span><span style="color:#008080">&gt;</span><span style="color:#000000">jar</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">type</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project</span><span style="color:#008080">&gt;</span></span></span>
+</code></pre></div>
+
+<p>توجه کنید که فایل [<bdi dir="ltr" class="odt-ltr-term">pom.xml</bdi>] وابستگی [<bdi dir="ltr" class="odt-ltr-term">hamcrest-core-1.1</bdi>] را که در [6] می‌بینیم، ذکر نمی‌کند. این به این دلیل است که این وابستگی به <bdi dir="ltr" class="odt-ltr-term">JUnit</bdi> نسخه ۴.۱۰ است و نه خود پروژه. این موضوع با آیکون متفاوتی در شاخه [<bdi dir="ltr" class="odt-ltr-term">Dependencies</bdi>] نشان داده شده است. این فایل به طور خودکار دانلود شده است.</p>
+<p>حال فرض کنیم که ما [<bdi dir="ltr" class="odt-ltr-term">groupId</bdi>] را برای آرتیفکت مورد نظرمان نمی‌دانیم. برای مثال، می‌خواهیم از <bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi> به عنوان <bdi dir="ltr" class="odt-ltr-term">ORM</bdi> (نقشه‌بردار شیء-رابطه‌ای) استفاده کنیم و همین تنها چیزی است که می‌دانیم. در این صورت، می‌توانید به وب‌سایت [<bdi dir="ltr" class="odt-ltr-term">http://mvnrepository.com/</bdi>] مراجعه کنید:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000066C000001727F763B53.png" width="680" height="153" style="display:inline-block; margin:4px;width:17.999cm;height:4.05cm;" class="odt-zoomable" data-zoom-src="images/100000000000066C000001727F763B53.png" /></td></tr></table>
+
+<p>در [1] می‌توانید کلمات کلیدی را وارد کنید. بیایید <bdi dir="ltr" class="odt-ltr-term">hibernate</bdi> را تایپ کرده و جستجو را اجرا کنیم.</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000848000004EAACD32F77.png" width="680" height="404" style="display:inline-block; margin:4px;width:17.999cm;height:10.68cm;" class="odt-zoomable" data-zoom-src="images/1000000000000848000004EAACD32F77.png" /></td></tr></table>
+
+<ul>
+  <li>در [2]، بیایید [<bdi dir="ltr" class="odt-ltr-term">groupId</bdi>]، <bdi dir="ltr" class="odt-ltr-term">org.hibernate</bdi> و [<bdi dir="ltr" class="odt-ltr-term">artifactId</bdi>]، <bdi dir="ltr" class="odt-ltr-term">hibernate-core</bdi> را انتخاب کنیم،
+  </li>
+  <li>از [3]، بیایید نسخه <bdi dir="ltr" class="odt-ltr-term">4.1.2-Final</bdi> را انتخاب کنیم،
+  </li>
+  <li>برای [4]، کد <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> را برای چسباندن در فایل [<bdi dir="ltr" class="odt-ltr-term">pom.xml</bdi>] به‌دست می‌آوریم. ما این کار را انجام می‌دهیم.
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project</span> <span style="color:#7f007f">xmlns</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot;</span> <span style="color:#7f007f">xmlns:xsi</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">         <span style="color:#7f007f">xsi:schemaLocation</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span><span style="color:#000000">4.0.0</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">istia.st</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-exemple</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">1.0-SNAPSHOT</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">packaging</span><span style="color:#008080">&gt;</span><span style="color:#000000">jar</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">packaging</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-exemple</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">name</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &lt;url&gt;http://maven.apache.org&lt;/url&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">properties</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project.build.sourceEncoding</span><span style="color:#008080">&gt;</span><span style="color:#000000">UTF-8</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project.build.sourceEncoding</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">properties</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">junit</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">junit</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">4.10</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">scope</span><span style="color:#008080">&gt;</span><span style="color:#000000">test</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">scope</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">type</span><span style="color:#008080">&gt;</span><span style="color:#000000">jar</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">type</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">org.hibernate</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">hibernate-core</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">4.1.2.Final</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project</span><span style="color:#008080">&gt;</span></span></span>
+</code></pre></div>
+
+<p>ما فایل [<bdi dir="ltr" class="odt-ltr-term">pom.xml</bdi>] را ذخیره می‌کنیم. سپس <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> دانلود وابستگی‌های جدید را آغاز می‌کند. پروژه به شرح زیر تغییر می‌کند:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002ED0000029F4FD0C729.png" width="375" height="336" style="display:inline-block; margin:4px;width:9.91cm;height:8.878cm;" class="odt-zoomable" data-zoom-src="images/10000000000002ED0000029F4FD0C729.png" /></td></tr></table>
+
+<ul>
+  <li>به [5]، وابستگی [<bdi dir="ltr" class="odt-ltr-term">hibernate-core-4.1.2-Final</bdi>]. در مخزنی که در آن یافت شده است، این [<bdi dir="ltr" class="odt-ltr-term">artifactId</bdi>] خود توسط فایلی به نام [<bdi dir="ltr" class="odt-ltr-term">pom.xml</bdi>] توصیف می‌شود. این فایل خوانده شد و <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> متوجه شد که [<bdi dir="ltr" class="odt-ltr-term">artifactId</bdi>] وابستگی‌هایی دارد. این وابستگی‌ها نیز دانلود می‌شوند. این کار برای هر [<bdi dir="ltr" class="odt-ltr-term">artifactId</bdi>] دانلود شده انجام خواهد شد. در نهایت، فایل [6] شامل وابستگی‌هایی است که ما مستقیماً درخواست نکرده‌ایم. این موارد با آیکونی نشان داده می‌شوند که با آیکون فایل اصلی [<bdi dir="ltr" class="odt-ltr-term">artifactId</bdi>] متفاوت است.
+  </li>
+</ul>
+
+<p>در این سند، ما عمدتاً از <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> برای این قابلیت استفاده می‌کنیم. این کار ما را از نیاز به دانستن تمام وابستگی‌های کتابخانه‌ای که می‌خواهیم استفاده کنیم، بی‌نیاز می‌سازد. ما اجازه می‌دهیم <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> آن‌ها را مدیریت کند. علاوه بر این، با به اشتراک گذاشتن یک فایل [<bdi dir="ltr" class="odt-ltr-term">pom.xml</bdi>] در میان توسعه‌دهندگان، می‌توانیم مطمئن شویم که هر توسعه‌دهنده از همان کتابخانه‌ها استفاده می‌کند.</p>
+<p>در مثال‌های زیر، ما به سادگی فایل [<bdi dir="ltr" class="odt-ltr-term">pom.xml</bdi>] مورد استفاده را ارائه خواهیم داد. خوانندگان تنها با استفاده از این فایل می‌توانند شرایط توصیف‌شده در این سند را بازتولید کنند. علاوه بر این، پروژه‌های <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> توسط اصلی‌ترین محیط‌های توسعه یکپارچه جاوا (<bdi dir="ltr" class="odt-ltr-term">IDE</bdi>ها) مانند اکلیپس، نت‌بینز، <bdi dir="ltr" class="odt-ltr-term">IntelliJ</bdi> و <bdi dir="ltr" class="odt-ltr-term">JDeveloper</bdi> پشتیبانی می‌شوند. بنابراین خوانندگان قادر خواهند بود از <bdi dir="ltr" class="odt-ltr-term">IDE</bdi> مورد علاقه خود برای آزمایش مثال‌ها استفاده کنند.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        این آموزش-دوره، نوشته شده توسط <strong>سرژ تاھِ</strong>، در دسترس عموم قرار گرفته است تحت شرایط <em>اعلام نام – عدم استفاده تجاری – اشتراک گذاری مساوی 3.0 بدون تغییر</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1742 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/fa-javaee-juin-2012/nskhh-4---khlyntsrwr-dr-mmry-srwys-wb.html">
+      
+      
+        <link rel="prev" href="nskhh-3-ntql-brnmh-pam-bh-srwr-brnmh-glassfish.html">
+      
+      
+        <link rel="next" href="mqdmhy-br-java-server-faces.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>8. نسخهٔ ۴ – کلاینت/سرور در معماری سرویس وب - مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#8" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish" class="md-header__button md-logo" aria-label="مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              8. نسخهٔ ۴ – کلاینت/سرور در معماری سرویس وب
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="تغییر به حالت تاریک"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="تغییر به حالت تاریک" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="تغییر به حالت روشن"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="تغییر به حالت روشن" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/fa-javaee-juin-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish" class="md-nav__button md-logo" aria-label="مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/fa-javaee-juin-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خوش آمدید
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mqdmh.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. مقدمه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mmry-lyhy-ykh-brnmh-jw.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. معماری لایه‌ای یک برنامهٔ جاوا
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bzrhy-mwrd-stfdh-dr-yn-snd.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. ابزارهای مورد استفاده در این سند
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="jpa--khlhy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. JPA : خلاصه‌ای
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-1-mmry-spryng--jpa.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. نسخهٔ ۱: معماری اسپرینگ / JPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-2-mmry-openejb--jpa.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. نسخهٔ ۲: معماری OpenEJB / JPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-3-ntql-brnmh-pam-bh-srwr-brnmh-glassfish.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. نسخه ۳: انتقال برنامه PAM به سرور برنامه GlassFish
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. نسخهٔ ۴ – کلاینت/سرور در معماری سرویس وب
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="nskhh-4---khlyntsrwr-dr-mmry-srwys-wb.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. نسخهٔ ۴ – کلاینت/سرور در معماری سرویس وب
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#81-ejb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. سرویس وب پیاده‌سازی‌شده توسط یک EJB
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.1. سرویس وب پیاده‌سازی‌شده توسط یک EJB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#811" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.1. سویٔل سرور
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.1.1. سویٔل سرور">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#8111-netbeans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.1.1. پروژه NetBeans
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#812" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.2. سمت کلاینت
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.1.2. سمت کلاینت">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#8121-project-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.2.1. project -console نت‌بینز کلاینت
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8122" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.2.2. کلاینت کنسولی برای سرویس وب تجاری
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#813-swing-metier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.3. کلاینت Swing برای سرویس وب Metier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. سرویس وب پیاده‌سازی‌شده توسط یک برنامه وب
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2. سرویس وب پیاده‌سازی‌شده توسط یک برنامه وب">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#821" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.1. سوی سرور
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#822" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.2. سمت کلاینت
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83-spring-tomcat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. سرویس وب با Spring و Tomcat پیاده‌سازی شده است
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.3. سرویس وب با Spring و Tomcat پیاده‌سازی شده است">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#831" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.1. سویٔل سرور
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#832" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.2. طرف مشتری
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mqdmhy-br-java-server-faces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. مقدمه‌ای بر Java Server Faces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-5---brnmh-wb-pam--jsf.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. نسخه ۵ – برنامه وب PAM / JSF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-6---dm-lyh-wb-dr-mmry-shlyh-jsf--ejb.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. نسخهٔ ۶ – ادغام لایهٔ وب در معماری سه‌لایه JSF / EJB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-7---plykhyshn-wb-chndnmychndfhy-pam.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. نسخه ۷ – اپلیکیشن وب چندنمای/چندصفحه‌ای PAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-8-ntql-brnmh-bh-my-springtomcat.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. نسخه ۸: انتقال برنامه به محیط Spring/Tomcat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-9-pydhszy-lyh-wb-b-primefaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. نسخه ۹: پیاده‌سازی لایه وب با PrimeFaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading87517112820228" name="refheading87517112820228" class="odt-bookmark-anchor"></span></p>
+<h1 id="8">8. <span style="color: #365f91">نسخهٔ ۴ – کلاینت/سرور در معماری سرویس وب</span></h1>
+<p>در این نسخهٔ جدید، برنامهٔ [<bdi dir="ltr" class="odt-ltr-term">Pam</bdi>] در حالت کلاینت/سرور در چارچوب معماری سرویس وب اجرا خواهد شد. بیایید معماری برنامهٔ قبلی را مجدداً بررسی کنیم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000053C0000011A932F7170.png" width="670" height="141" style="display:inline-block; margin:4px;width:17.727cm;height:3.731cm;" class="odt-zoomable" data-zoom-src="images/100000000000053C0000011A932F7170.png" /></td></tr></table>
+
+<p><span style="color: #000000">در بالا، یک لایه ارتباطی ([<bdi dir="ltr" class="odt-ltr-term">C, RMI, S</bdi>]) ارتباط شفاف را بین کلاینت ([ui]) و لایه راه دور ([<bdi dir="ltr" class="odt-ltr-term">metier</bdi>]) فعال می‌کرد. ما از معماری مشابهی استفاده خواهیم کرد، که در آن لایه ارتباطی [<bdi dir="ltr" class="odt-ltr-term">C, RMI, S</bdi>] با لایه‌ای به نام [<bdi dir="ltr" class="odt-ltr-term">C, HTTP / SOAP, S</bdi>] جایگزین خواهد شد:</span></p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004F30000011394858AF0.png" width="634" height="138" style="display:inline-block; margin:4px;width:16.762cm;height:3.639cm;" class="odt-zoomable" data-zoom-src="images/10000000000004F30000011394858AF0.png" /></td></tr></table>
+
+<p><span style="color: #000000">پروتکل <bdi dir="ltr" class="odt-ltr-term">HTTP / SOAP</bdi> نسبت به پروتکل قبلی <bdi dir="ltr" class="odt-ltr-term">RMI / EJB</bdi> از مزیت چند سکویی بودن برخوردار است. این بدان معناست که سرویس وب می‌تواند به زبان جاوا نوشته شده و روی سرور <bdi dir="ltr" class="odt-ltr-term">GlassFish</bdi> مستقر شود، در حالی که کلاینت می‌تواند یک کلاینت .<bdi dir="ltr" class="odt-ltr-term">NET</bdi> یا <bdi dir="ltr" class="odt-ltr-term">PHP</bdi> باشد.</span></p>
+<p><span style="color: #000000">ما این معماری را با استفاده از سه رویکرد مختلف توسعه خواهیم داد:</span></p>
+<ol>
+  <li><span style="color: #000000">سرویس وب توسط <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> [<bdi dir="ltr" class="odt-ltr-term">Metier</bdi>] ارائه خواهد شد</span>
+  </li>
+  <li><span style="color: #000000">سرویس وب توسط یک برنامه وب با استفاده از <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> و [<bdi dir="ltr" class="odt-ltr-term">Metier</bdi>] ارائه خواهد شد</span>
+  </li>
+  <li><span style="color: #000000">سرویس وب توسط یک برنامه وب با استفاده از <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> ارائه خواهد شد</span>
+  </li>
+</ol>
+
+<p>یک سرویس وب می‌تواند به روش‌های مختلفی در یک سرور جاوا <bdi dir="ltr" class="odt-ltr-term">EE</bdi> پیاده‌سازی شود:</p>
+<ul>
+  <li>با استفاده از کلاسی که با <b>@<bdi dir="ltr" class="odt-ltr-term">WebService</bdi></b> علامت‌گذاری شده و در یک کانتینر وب اجرا می‌شود
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004CC000000B3A8B20B4F.png" width="614" height="90" style="display:inline-block; margin:4px;width:16.245cm;height:2.369cm;" class="odt-zoomable" data-zoom-src="images/10000000000004CC000000B3A8B20B4F.png" /></td></tr></table>
+
+<ul>
+  <li>توسط یک <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> که با <b>@<bdi dir="ltr" class="odt-ltr-term">WebService</bdi></b> علامت‌گذاری شده و در یک کانتینر <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> اجرا می‌شود
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004D2000000AF7BB87BD5.png" width="617" height="88" style="display:inline-block; margin:4px;width:16.325cm;height:2.316cm;" class="odt-zoomable" data-zoom-src="images/10000000000004D2000000AF7BB87BD5.png" /></td></tr></table>
+
+<p><span style="color: #000000">ما با این معماری اخیر شروع خواهیم کرد.</span></p>
+<p><span id="serviceweb-ejb" name="serviceweb-ejb" class="odt-bookmark-anchor"></span>
+<span id="refheading87519112820228" name="refheading87519112820228" class="odt-bookmark-anchor"></span></p>
+<h2 id="81-ejb">8.1. <span style="color: #4f81bd">سرویس وب پیاده‌سازی‌شده توسط یک <bdi dir="ltr" class="odt-ltr-term">EJB</bdi></span></h2>
+<p><span id="refheading87521112820228" name="refheading87521112820228" class="odt-bookmark-anchor"></span></p>
+<h3 id="811">8.1.1. <span style="color: #4f81bd">سویٔل سرور</span></h3>
+<p><span id="refheading87523112820228" name="refheading87523112820228" class="odt-bookmark-anchor"></span></p>
+<h4 id="8111-netbeans">8.1.1.1. <span style="color: #4f81bd">پروژه <bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi></span></h4>
+<p>بیایید با ایجاد یک پروژه جدید <bdi dir="ltr" class="odt-ltr-term">Maven</bdi>، یک نسخه کپی از پروژه <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> [<bdi dir="ltr" class="odt-ltr-term">mv-pam-ejb-metier-dao-jpa-eclipselink</bdi>] شروع کنیم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000000FA0000009790D04311.png" width="175" height="106" style="display:inline-block; margin:4px;width:4.63cm;height:2.799cm;" class="odt-zoomable" data-zoom-src="images/10000000000000FA0000009790D04311.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+
+<p>با معماری زیر:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004FE00000113EDA3AEBA.png" width="639" height="138" style="display:inline-block; margin:4px;width:16.907cm;height:3.639cm;" class="odt-zoomable" data-zoom-src="images/10000000000004FE00000113EDA3AEBA.png" /></td></tr></table>
+
+<p>لایه [<bdi dir="ltr" class="odt-ltr-term">metier</bdi>] سرویس وبی خواهد بود که توسط لایه [ui] فراخوانی می‌شود. این کلاس نیازی به پیاده‌سازی یک رابط ندارد. این <bdi dir="ltr" class="odt-ltr-term">anotation</bdi>ها هستند که یک <bdi dir="ltr" class="odt-ltr-term">POJO</bdi> (شیء جاوای معمولی) را به یک سرویس وب تبدیل می‌کنند. کلاس [<bdi dir="ltr" class="odt-ltr-term">Metier</bdi>] که لایه [<bdi dir="ltr" class="odt-ltr-term">metier</bdi>] را که در بالا توصیف شد پیاده‌سازی می‌کند، به شرح زیر تبدیل می‌شود:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> metier;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">@WebService</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#646464">@</span><span style="color:#000000">Stateless()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#646464">@</span><span style="color:#000000">TransactionAttribute(TransactionAttributeType.REQUIRED)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Metier </span><span style="font-weight:bold;color:#7f0055">implements</span><span style="color:#000000"> IMetierLocal,IMetierRemote {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//ارجاعات به لایه‌های [DAO]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#646464">@</span><span style="color:#000000">EJB</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> ICotisationDaoLocal cotisationDao = </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#646464">@</span><span style="color:#000000">EJB</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> IEmployeDaoLocal employeDao=</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#646464">@</span><span style="color:#000000">EJB</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> IIndemniteDaoLocal indemniteDao=</span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//بازیابی فیش حقوقی</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">@WebMethod</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> FeuilleSalaire calculerFeuilleSalaire(String SS,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// فهرست کارمندان</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">@WebMethod</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">   </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> List&lt;Employe&gt; findAllEmployes() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">//مهم – هیچ گتر یا ستر برای EJB وجود ندارد</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> }</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خط ۴: حاشیه‌نویسی <b>@<bdi dir="ltr" class="odt-ltr-term">WebService</bdi> </b>کلاس [<bdi dir="ltr" class="odt-ltr-term">Metier</bdi>] را به یک سرویس وب تبدیل می‌کند. یک سرویس وب متدهایی را در معرض دید کلاینت‌های خود قرار می‌دهد. این متدها باید با ویژگی <b>@<bdi dir="ltr" class="odt-ltr-term">WebMethod</bdi></b> حاشیه‌نویسی شوند.
+  </li>
+  <li>خطوط ۱۹ و ۲۵: دو متد کلاس [<bdi dir="ltr" class="odt-ltr-term">Metier</bdi>] به متدهای سرویس وب تبدیل می‌شوند.
+  </li>
+  <li>خط ۲۹: مهم است که گترها و سترها حذف شوند؛ در غیر این صورت، در سرویس وب در دسترس قرار خواهند گرفت که باعث خطاهای امنیتی می‌شود.
+  </li>
+</ul>
+
+<p>افزودن این حاشیه‌نویسی‌ها توسط <bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi> تشخیص داده می‌شود و سپس ماهیت پروژه را تغییر می‌دهد:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000051C0000015A7A298DB9.png" width="654" height="173" style="display:inline-block; margin:4px;width:17.304cm;height:4.577cm;" class="odt-zoomable" data-zoom-src="images/100000000000051C0000015A7A298DB9.png" /></td></tr></table>
+
+<p>در [1]، یک ساختار درختی [<bdi dir="ltr" class="odt-ltr-term">Web Services</bdi>] در پروژه ظاهر شده است. این ساختار شامل سرویس وب <strong><bdi dir="ltr" class="odt-ltr-term">Metier</bdi></strong> و دو متد آن است. برنامه سرور را می‌توان به عنوان [2] مستقر کرد. سرور <bdi dir="ltr" class="odt-ltr-term">MySQL</bdi> باید در حال اجرا باشد و پایگاه داده آن [<bdi dir="ltr" class="odt-ltr-term">dbpam</bdi>_eclipselink] باید موجود و پر شده باشد. ممکن است برای جلوگیری از تداخل نام‌ها، لازم باشد ابتدا [3] و <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> را از پروژه کلاینت/سرور <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> که قبلاً بررسی شده بود، حذف کنید. این به این دلیل است که پروژه جدید ما شامل همان فایل‌های <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> پروژه قبلی است.</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002780000008C275F58B9.png" width="316" height="70" style="display:inline-block; margin:4px;width:8.361cm;height:1.852cm;" class="odt-zoomable" data-zoom-src="images/10000000000002780000008C275F58B9.png" /></td></tr></table>
+
+<p>در [1]، می‌توانیم برنامه <bdi dir="ltr" class="odt-ltr-term">serveur</bdi> خود را که روی سرور <bdi dir="ltr" class="odt-ltr-term">GlassFish</bdi> مستقر شده است، مشاهده کنیم. پس از استقرار سرویس وب، می‌توان آن را آزمایش کرد:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000052000000245F53A84B7.png" width="656" height="291" style="display:inline-block; margin:4px;width:17.357cm;height:7.687cm;" class="odt-zoomable" data-zoom-src="images/100000000000052000000245F53A84B7.png" /></td></tr></table>
+
+<ul>
+  <li>در [1]، در داخل پروژهٔ جاری، سرویس وب [<bdi dir="ltr" class="odt-ltr-term">Metier</bdi>] را آزمایش می‌کنیم
+  </li>
+  <li>این سرویس وب از طریق <bdi dir="ltr" class="odt-ltr-term">URL</bdi> قابل دسترسی است. <bdi dir="ltr" class="odt-ltr-term">URL</bdi> و [2] به ما امکان می‌دهند سرویس وب را آزمایش کنیم
+  </li>
+  <li>در [3]، لینکی به فایل <bdi dir="ltr" class="odt-ltr-term">XML</bdi> که سرویس وب را تعریف می‌کند. مشتریان سرویس وب باید <bdi dir="ltr" class="odt-ltr-term">URL</bdi> این فایل را بدانند. از همین <bdi dir="ltr" class="odt-ltr-term">URL</bdi> است که لایه سمت مشتری (استاب‌ها) سرویس وب تولید می‌شود.
+  </li>
+  <li>در [4,5]، فرم تست متدهای ارائه شده توسط سرویس وب قرار دارد. این متدها به همراه پارامترهایشان که کاربر می‌تواند آن‌ها را تعریف کند، نمایش داده می‌شوند.
+  </li>
+</ul>
+
+<p>برای مثال، بیایید روش [<bdi dir="ltr" class="odt-ltr-term">findAllEmployes</bdi>] را که هیچ پارامتری ندارد، آزمایش کنیم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000017500000050E1C8E03D.png" width="261" height="56" style="display:inline-block; margin:4px;width:6.909cm;height:1.48cm;" class="odt-zoomable" data-zoom-src="images/100000000000017500000050E1C8E03D.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+
+<p>در بالا، ما در حال آزمایش این متد هستیم. سپس پاسخ نشان داده شده در زیر (نمای جزئی) را دریافت می‌کنیم. این پاسخ در واقع دو کارمند را به همراه مزایای آن‌ها نشان می‌دهد. از خوانندگان دعوت می‌شود تا به همین ترتیب متد [4] را با ارسال سه پارامتر مورد انتظار آن آزمایش کنند.</p>
+<p><img src="images/100000000000023D000003196E08CA67.png" width="401" height="555" style="width:10.61cm;height:14.69cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000023D000003196E08CA67.png" /></p>
+<p><span id="refheading87525112820228" name="refheading87525112820228" class="odt-bookmark-anchor"></span></p>
+<h3 id="812">8.1.2. <span style="color: #4f81bd">سمت کلاینت</span></h3>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004F7000001055B20EA52.png" width="636" height="131" style="display:inline-block; margin:4px;width:16.815cm;height:3.454cm;" class="odt-zoomable" data-zoom-src="images/10000000000004F7000001055B20EA52.png" /></td></tr></table>
+
+<p><span id="refheading87527112820228" name="refheading87527112820228" class="odt-bookmark-anchor"></span>
+<span id="client-console-wsejb" name="client-console-wsejb" class="odt-bookmark-anchor"></span></p>
+<h4 id="8121-project-console">8.1.2.1. <span style="color: #4f81bd"><bdi dir="ltr" class="odt-ltr-term">project</bdi> -<bdi dir="ltr" class="odt-ltr-term">console</bdi> نت‌بینز کلاینت</span></h4>
+<p>اکنون یک پروژه جاوا از نوع [<bdi dir="ltr" class="odt-ltr-term">Java Application</bdi>] برای بخش <bdi dir="ltr" class="odt-ltr-term">client</bdi> برنامه ایجاد خواهیم کرد. <strong>تا ژوئن ۲۰۱۲، ایجاد یک پروژه <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> برای این مشتری امکان‌پذیر نبود</strong>. خطایی رخ می‌دهد که به نظر می‌رسد به خوبی به صورت آنلاین مستند شده است اما همچنان حل نشده باقی مانده است.</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000015700000054C31B9CEB.png" width="240" height="59" style="display:inline-block; margin:4px;width:6.35cm;height:1.559cm;" class="odt-zoomable" data-zoom-src="images/100000000000015700000054C31B9CEB.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000000B600000053B4DBCF2D.png" width="127" height="58" style="display:inline-block; margin:4px;width:3.371cm;height:1.54cm;" class="odt-zoomable" data-zoom-src="images/10000000000000B600000053B4DBCF2D.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+
+<p>پس از ایجاد پروژه، مشخص می‌کنیم که این پروژه مشتری سرویس وبی خواهد بود که به تازگی روی سرور <bdi dir="ltr" class="odt-ltr-term">GlassFish</bdi> مستقر کرده‌ایم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000050C0000016DB8F8994A.png" width="646" height="183" style="display:inline-block; margin:4px;width:17.092cm;height:4.83cm;" class="odt-zoomable" data-zoom-src="images/100000000000050C0000016DB8F8994A.png" /></td></tr></table>
+
+<ul>
+  <li>در [2]، پروژه جدید را انتخاب کرده و دکمه [<bdi dir="ltr" class="odt-ltr-term">New File</bdi>] را کلیک می‌کنیم
+  </li>
+  <li>در [3]، مشخص می‌کنیم که می‌خواهیم یک کلاینت سرویس وب ایجاد کنیم
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004BE000000E7345262D9.png" width="607" height="116" style="display:inline-block; margin:4px;width:16.06cm;height:3.057cm;" class="odt-zoomable" data-zoom-src="images/10000000000004BE000000E7345262D9.png" /></td></tr></table>
+
+<ul>
+  <li>با استفاده از [4]، پروژه <bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi> را برای سرویس وب مشخص خواهیم کرد
+  </li>
+  <li>در پنجره [5]، تمام پروژه‌هایی که دارای شاخه هستند فهرست شده‌اند؛ در [<bdi dir="ltr" class="odt-ltr-term">Web Services</bdi>]، تنها پروژه [<bdi dir="ltr" class="odt-ltr-term">mv-pam-ws-metier-dao-eclipselink</bdi>] نمایش داده می‌شود.
+  </li>
+  <li>یک پروژه می‌تواند چندین سرویس وب را مستقر کند. در [6]، ما سرویس وبی را که می‌خواهیم به آن متصل شویم، مشخص می‌کنیم.
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000048A00000226EFB439F8.png" width="581" height="275" style="display:inline-block; margin:4px;width:15.372cm;height:7.276cm;" class="odt-zoomable" data-zoom-src="images/100000000000048A00000226EFB439F8.png" /></td></tr></table>
+
+<ul>
+  <li>در [7]، <bdi dir="ltr" class="odt-ltr-term">URL</bdi> که سرویس وب را تعریف می‌کند، نمایش داده می‌شود. این <bdi dir="ltr" class="odt-ltr-term">URL</bdi> توسط ابزارهای نرم‌افزاری که لایه سمت کلاینت را تولید می‌کنند، استفاده می‌شود؛ لایه‌ای که با سرویس وب تعامل خواهد داشت.
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004FF0000011C93164D93.png" width="640" height="142" style="display:inline-block; margin:4px;width:16.921cm;height:3.757cm;" class="odt-zoomable" data-zoom-src="images/10000000000004FF0000011C93164D93.png" /></td></tr></table>
+
+<ul>
+  <li>لایه کلاینت [<bdi dir="ltr" class="odt-ltr-term">C</bdi>] [1] که قرار است تولید شود، از مجموعه‌ای از کلاس‌های جاوا تشکیل شده است که در یک پکیج واحد قرار خواهند گرفت. نام این پکیج روی [8] تنظیم شده است.
+  </li>
+  <li>پس از تکمیل جادوگر ایجاد کلاینت سرویس وب با کلیک بر روی دکمه [<bdi dir="ltr" class="odt-ltr-term">Finish</bdi>]، لایه [<bdi dir="ltr" class="odt-ltr-term">C</bdi>] که در بالا توصیف شد، ایجاد می‌شود.
+  </li>
+</ul>
+
+<p>این امر با چندین تغییر در پروژه منعکس می‌شود:</p>
+<ul>
+  <li>در [10] بالا، ساختار درختی [<bdi dir="ltr" class="odt-ltr-term">Generated Sources</bdi>] ظاهر می‌شود که شامل کلاس‌های لایه [<bdi dir="ltr" class="odt-ltr-term">C</bdi>] است که به کلاینت [3] امکان ارتباط با سرویس وب را می‌دهد. این لایه به کلاینت [3] امکان می‌دهد تا با لایه‌های [<bdi dir="ltr" class="odt-ltr-term">metier</bdi>] و [4] چنان‌که محلی هستند و نه از راه دور، ارتباط برقرار کند.
+  </li>
+  <li>در [11]، یک ساختار درختی ([<bdi dir="ltr" class="odt-ltr-term">Web Service References</bdi>]) ظاهر می‌شود که وب‌سرویس‌هایی را فهرست می‌کند که برای آن‌ها یک لایه کلاینت تولید شده است.
+  </li>
+</ul>
+
+<p>شایان ذکر است که در لایه تولید شده [<bdi dir="ltr" class="odt-ltr-term">C</bdi>] [10]، کلاس‌هایی را می‌یابیم که در سمت سرور مستقر شده‌اند: <strong><bdi dir="ltr" class="odt-ltr-term">Indemnite</bdi></strong>, <strong><bdi dir="ltr" class="odt-ltr-term">Cotisation</bdi></strong>, <strong><bdi dir="ltr" class="odt-ltr-term">Employe</bdi></strong>, <strong><bdi dir="ltr" class="odt-ltr-term">FeuilleSalaire</bdi></strong>, <strong><bdi dir="ltr" class="odt-ltr-term">ElementsSalaire</bdi></strong>, <strong><bdi dir="ltr" class="odt-ltr-term">Metier</bdi></strong>. <strong><bdi dir="ltr" class="odt-ltr-term">Metier</bdi></strong> سرویس وب است و کلاس‌های دیگر، کلاس‌هایی هستند که توسط این سرویس مورد نیازند. ممکن است کسی کنجکاو باشد که کد آن‌ها را بررسی کند. خواهیم دید که تعریف کلاس‌ها — که هنگام نمونه‌سازی، اشیایی را که توسط سرویس دستکاری می‌شوند، نشان می‌دهند — شامل تعریف فیلدهای کلاس و دسترسی‌دهنده‌های آن‌ها، و همچنین افزودن آنوتیشن‌هایی است که به کلاس امکان سریالی‌سازی در یک جریان <bdi dir="ltr" class="odt-ltr-term">XML</bdi> را می‌دهد. کلاس <code>**Metier**</code> به یک <strong>رابط</strong> تبدیل شده است که شامل دو متدی است که با <code>@WebMethod</code> نشانه‌گذاری شده‌اند. هر یک از این‌ها منجر به ایجاد دو کلاس می‌شود، برای مثال [<bdi dir="ltr" class="odt-ltr-term">CalculerFeuilleSalaire.java</bdi>] و [<bdi dir="ltr" class="odt-ltr-term">CalculerFeuilleSalaireResponse.java</bdi>]، که در آن یکی فراخوانی متد را در خود جای می‌دهد و دیگری نتیجه آن را. در نهایت، کلاس <strong><bdi dir="ltr" class="odt-ltr-term">MetierService</bdi></strong> کلاسی است که به کلاینت اجازه می‌دهد مرجعی به سرویس وب <strong>کسب‌وکار</strong> راه دور به دست آورد:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>    @WebEndpoint(name = &quot;MetierPort&quot;)
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>    public Metier getMetierPort() {
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>        return super.getPort(new QName(&quot;http://metier/&quot;, &quot;MetierPort&quot;), Metier.class);
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>}
+</code></pre></div></td></tr></table></div>
+<p>متد <strong><bdi dir="ltr" class="odt-ltr-term">getMetierPort</bdi></strong> در خط ۲ برای به‌دست‌آوردن مرجع سرویس وب <strong>کسب‌وکار</strong> راه دور استفاده می‌شود.</p>
+<p><span id="refheading87529112820228" name="refheading87529112820228" class="odt-bookmark-anchor"></span></p>
+<h4 id="8122">8.1.2.2. <span style="color: #4f81bd">کلاینت کنسولی برای سرویس وب تجاری</span></h4>
+<p>تنها کاری که باقی مانده، نوشتن کلاینت برای سرویس وب <strong>کسب‌وکار</strong> است. ما کلاس [<bdi dir="ltr" class="odt-ltr-term">MainRemote</bdi>] را از پروژه [<bdi dir="ltr" class="odt-ltr-term">mv-pam-client-metier-dao-jpa-eclipselink</bdi>] – که کلاینت سرور <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> بود – در پروژه جدید کپی می‌کنیم.</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000049C000002145C989357.png" width="590" height="266" style="display:inline-block; margin:4px;width:15.61cm;height:7.038cm;" class="odt-zoomable" data-zoom-src="images/100000000000049C000002145C989357.png" /></td></tr></table>
+
+<ul>
+  <li>به [1]، کلاس کلاینت سرویس وب. کلاس [<bdi dir="ltr" class="odt-ltr-term">MainRemote</bdi>] حاوی خطاهایی است. برای رفع این موارد، ابتدا تمام دستورات موجود [<bdi dir="ltr" class="odt-ltr-term">import</bdi>] را از کلاس حذف کرده و سپس با استفاده از گزینه [<bdi dir="ltr" class="odt-ltr-term">Fix Imports</bdi>] آن‌ها را مجدداً تولید می‌کنیم. این به این دلیل است که برخی از کلاس‌های مورد استفاده توسط کلاس [<bdi dir="ltr" class="odt-ltr-term">MainRemote</bdi>] اکنون بخشی از بستهٔ تولیدشدهٔ [<bdi dir="ltr" class="odt-ltr-term">client</bdi>] هستند.
+  </li>
+  <li>در [3]، بخشی از کد که در آن لایه [<bdi dir="ltr" class="odt-ltr-term">metier</bdi>] نمونه سازی می‌شود، [3] است. این کلاس با استفاده از کد <bdi dir="ltr" class="odt-ltr-term">JNDI</bdi> ایجاد می‌شود تا مرجعی به یک <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> راه دور به دست آورد.
+  </li>
+</ul>
+
+<p>ما کد را به شرح زیر به‌روزرسانی می‌کنیم:</p>
+<ul>
+  <li>کد <bdi dir="ltr" class="odt-ltr-term">JNDI</bdi> حذف می‌شود
+  </li>
+  <li>از آنجا که کلاس [<bdi dir="ltr" class="odt-ltr-term">PamException</bdi>] در سمت کلاینت وجود ندارد، ما <bdi dir="ltr" class="odt-ltr-term">catch</bdi> مرتبط را حذف می‌کنیم تا تنها <bdi dir="ltr" class="odt-ltr-term">catch</bdi> را روی کلاس والد [<bdi dir="ltr" class="odt-ltr-term">Exception</bdi>] حفظ کنیم.
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004CE00000153F55481E4.png" width="615" height="170" style="display:inline-block; margin:4px;width:16.272cm;height:4.486cm;" class="odt-zoomable" data-zoom-src="images/10000000000004CE00000153F55481E4.png" /></td></tr></table>
+
+<ul>
+  <li>در [4]، ما همچنان باید یک مرجع به سرویس وب راه دور [<bdi dir="ltr" class="odt-ltr-term">Metier</bdi>] به دست آوریم تا بتوانیم متد آن [<bdi dir="ltr" class="odt-ltr-term">calculerFeuilleSalaire</bdi>] را فراخوانی کنیم.
+  </li>
+  <li>در [5]، ما با استفاده از ماوس متد [<bdi dir="ltr" class="odt-ltr-term">calculerFeuilleSalaire</bdi>] را از سرویس وب [<bdi dir="ltr" class="odt-ltr-term">Metier</bdi>] می‌کشیم و در [4] رها می‌کنیم. کد [6] تولید می‌شود. این کد عمومی سپس می‌تواند توسط توسعه‌دهنده تطبیق داده شود.
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004F8000000B1907F3DB4.png" width="636" height="89" style="display:inline-block; margin:4px;width:16.828cm;height:2.342cm;" class="odt-zoomable" data-zoom-src="images/10000000000004F8000000B1907F3DB4.png" /></td></tr></table>
+
+<ul>
+  <li>در خط ۱۱۲، می‌بینیم که [<bdi dir="ltr" class="odt-ltr-term">calculerFeuilleSalaire</bdi>] یک متد از کلاس [<bdi dir="ltr" class="odt-ltr-term">client.Metier</bdi>] (خط ۱۱۱) است. اکنون که می‌دانیم چگونه لایه [<bdi dir="ltr" class="odt-ltr-term">metier</bdi>] را به دست آوریم، کد قبلی را می‌توان به صورت زیر بازنویسی کرد:
+  </li>
+</ul>
+
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-1-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-1-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-1-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-1-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-1-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-1-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-1-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-1-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-1-10">10</a></span>
+<span class="normal"><a href="#__codelineno-1-11">11</a></span>
+<span class="normal"><a href="#__codelineno-1-12">12</a></span>
+<span class="normal"><a href="#__codelineno-1-13">13</a></span>
+<span class="normal"><a href="#__codelineno-1-14">14</a></span>
+<span class="normal"><a href="#__codelineno-1-15">15</a></span>
+<span class="normal"><a href="#__codelineno-1-16">16</a></span>
+<span class="normal"><a href="#__codelineno-1-17">17</a></span>
+<span class="normal"><a href="#__codelineno-1-18">18</a></span>
+<span class="normal"><a href="#__codelineno-1-19">19</a></span>
+<span class="normal"><a href="#__codelineno-1-20">20</a></span>
+<span class="normal"><a href="#__codelineno-1-21">21</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="p">...</span><span class="w">    </span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="c1">// مشکلی نیست – می‌توانیم فیش حقوقی را درخواست کنیم</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="w">    </span><span class="n">FeuilleSalaire</span><span class="w"> </span><span class="n">feuilleSalaire</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="w">    </span><span class="n">Metier</span><span class="w"> </span><span class="n">metier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="w">       </span><span class="c1">// مثال‌سازی لایه [metier]</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="w">      </span><span class="n">metier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MetierService</span><span class="p">().</span><span class="na">getMetierPort</span><span class="p">();</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="w">       </span><span class="c1">//محاسبه فیش حقوقی</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="w">      </span><span class="n">feuilleSalaire</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">metier</span><span class="p">.</span><span class="na">calculerFeuilleSalaire</span><span class="p">(</span><span class="n">args</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="n">nbHeuresTravaillées</span><span class="p">,</span><span class="w"> </span><span class="n">nbJoursTravaillés</span><span class="p">);</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Throwable</span><span class="w"> </span><span class="n">th</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="w">       </span><span class="c1">// زنجیره استثنا</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="w">      </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Chaîne des exceptions --------------------------------------&quot;</span><span class="p">);</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="w">      </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">th</span><span class="p">.</span><span class="na">getClass</span><span class="p">().</span><span class="na">getName</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;:&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">th</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="w">      </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">th</span><span class="p">.</span><span class="na">getCause</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15"></a><span class="w">        </span><span class="n">th</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">th</span><span class="p">.</span><span class="na">getCause</span><span class="p">();</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">th</span><span class="p">.</span><span class="na">getClass</span><span class="p">().</span><span class="na">getName</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;:&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">th</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18"></a><span class="w">      </span><span class="n">System</span><span class="p">.</span><span class="na">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20"></a><span class="w">     </span><span class="c1">//نمایش سریع</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21"></a><span class="p">...</span>
+</code></pre></div></td></tr></table></div>
+<p>خط ۷ یک مرجع به سرویس وب <strong><bdi dir="ltr" class="odt-ltr-term">Metier</bdi></strong> را بازیابی می‌کند. پس از انجام این کار، کد کلاس بدون تغییر باقی می‌ماند، به جز اینکه در خط ۱۰، استثناء [<bdi dir="ltr" class="odt-ltr-term">Exception</bdi>] نیست که مدیریت می‌شود، بلکه نوع عمومی‌تر <bdi dir="ltr" class="odt-ltr-term">Throwable</bdi> مدیریت می‌شود، که کلاس والد کلاس <bdi dir="ltr" class="odt-ltr-term">Exception</bdi> است. اگر خطایی رخ دهد، ما تمام علل تو در توی آن را تا ریشهٔ اصلی نمایش می‌دهیم.</p>
+<p>ما برای تست آماده‌ایم:</p>
+<ul>
+  <li>اطمینان حاصل کنید که <bdi dir="ltr" class="odt-ltr-term">SGBD</bdi> و <bdi dir="ltr" class="odt-ltr-term">MySQL5</bdi> راه‌اندازی شده‌اند و پایگاه داده <bdi dir="ltr" class="odt-ltr-term">dbpam_eclipselink</bdi> ایجاد و اولیه شده است
+  </li>
+  <li>اطمینان حاصل کنید که سرویس وب روی سرور <bdi dir="ltr" class="odt-ltr-term">GlassFish</bdi> مستقر شده است
+  </li>
+  <li>کلاینت را بسازید (پاک‌سازی و ساخت)
+  </li>
+  <li>کلاینت را برای اجرا پیکربندی کنید
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000000F3000000787F2C9D7A.png" width="170" height="84" style="display:inline-block; margin:4px;width:4.5cm;height:2.221cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F3000000787F2C9D7A.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>کلاینت را اجرا کنید
+  </li>
+</ul>
+
+<p>نتایج در کنسول به شرح زیر است:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>...
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>Valeurs saisies :
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>N° de sécurité sociale de l&#39;employé : 254104940426058
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>Nombre d&#39;heures travaillées : 150
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>Nombre de jours travaillés : 20
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a>Informations Employé : 
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a>Nom : Jouveinal
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a>Prénom : Marie
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a>Adresse : 5 rue des oiseaux
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a>...
+</code></pre></div></td></tr></table></div>
+<p>با پیکربندی زیر:</p>
+<p><img src="images/10000000000000DF00000077930F229C.png" width="156" height="83" style="width:4.129cm;height:2.2cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000DF00000077930F229C.png" /></p>
+<p>نتایج زیر به دست می‌آیند:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span>
+<span class="normal"><a href="#__codelineno-3-3">3</a></span>
+<span class="normal"><a href="#__codelineno-3-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>Chaîne des exceptions --------------------------------------
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>javax.xml.ws.soap.SOAPFaultException:L&#39;employé de n°[xx] est introuvable
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>com.sun.xml.internal.ws.developer.ServerSideException:L&#39;employé de n°[xx] est introuvable
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a>Java Result: 1
+</code></pre></div></td></tr></table></div>
+<p>شایان ذکر است که در حالی که سرویس وب [<bdi dir="ltr" class="odt-ltr-term">Metier</bdi>] یک استثنا از نوع [<bdi dir="ltr" class="odt-ltr-term">PamException</bdi>] ارسال می‌کند، استثنای دریافتی توسط کلاینت از نوع [<bdi dir="ltr" class="odt-ltr-term">SOAPFaultException</bdi>] است. حتی در زنجیره استثناء، نوع [<bdi dir="ltr" class="odt-ltr-term">PamException</bdi>] ظاهر نمی‌شود.</p>
+<p><span id="refheading87531112820228" name="refheading87531112820228" class="odt-bookmark-anchor"></span></p>
+<h3 id="813-swing-metier">8.1.3. <span style="color: #4f81bd">کلاینت <bdi dir="ltr" class="odt-ltr-term">Swing</bdi> برای سرویس وب <bdi dir="ltr" class="odt-ltr-term">Metier</bdi></span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<p><strong>وظیفه</strong>: انتقال کلاینت <bdi dir="ltr" class="odt-ltr-term">Swing</bdi> از پروژه [<bdi dir="ltr" class="odt-ltr-term">mv-pam-client-ejb-metier-dao-jpa-eclipselink</bdi>] به پروژه جدید، به گونه‌ای که آن نیز به کلاینت سرویس وب مستقر شده بر روی سرور <bdi dir="ltr" class="odt-ltr-term">GlassFish</bdi> تبدیل شود.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p><span id="serviceweb-web-ejb" name="serviceweb-web-ejb" class="odt-bookmark-anchor"></span>
+<span id="refheading87533112820228" name="refheading87533112820228" class="odt-bookmark-anchor"></span></p>
+<h2 id="82">8.2. <span style="color: #4f81bd">سرویس وب پیاده‌سازی‌شده توسط یک برنامه وب</span></h2>
+<p>اکنون چارچوب معماری زیر را در نظر می‌گیریم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004C9000000BC79878111.png" width="613" height="94" style="display:inline-block; margin:4px;width:16.207cm;height:2.487cm;" class="odt-zoomable" data-zoom-src="images/10000000000004C9000000BC79878111.png" /></td></tr></table>
+
+<p>سرویس وب توسط یک برنامه وب که درون محفظه وب سرور <bdi dir="ltr" class="odt-ltr-term">GlassFish</bdi> اجرا می‌شود، ارائه می‌گردد. این سرویس وب بر روی کامپوننت‌های <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> و [<bdi dir="ltr" class="odt-ltr-term">Metier</bdi>] که خود در محفظه <bdi dir="ltr" class="odt-ltr-term">EJB3</bdi> مستقر شده‌اند، متکی است.</p>
+<p><span id="refheading87535112820228" name="refheading87535112820228" class="odt-bookmark-anchor"></span></p>
+<h3 id="821">8.2.1. <span style="color: #4f81bd">سوی سرور</span></h3>
+<p>ما یک برنامه وب ایجاد می‌کنیم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000005270000011066BA55EB.png" width="660" height="136" style="display:inline-block; margin:4px;width:17.45cm;height:3.598cm;" class="odt-zoomable" data-zoom-src="images/10000000000005270000011066BA55EB.png" /></td></tr></table>
+
+<ul>
+  <li>در [1]، یک پروژه جدید ایجاد می‌کنیم
+  </li>
+  <li>در [2]؛ این پروژه از نوع [<bdi dir="ltr" class="odt-ltr-term">Web Application</bdi>] است
+  </li>
+  <li>در [3]، آن را [<bdi dir="ltr" class="odt-ltr-term">mv-pam-ws-ejb-metier-dao-eclipselink</bdi>] نام‌گذاری می‌کنیم
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004B2000000DACA25A4CE.png" width="601" height="109" style="display:inline-block; margin:4px;width:15.901cm;height:2.884cm;" class="odt-zoomable" data-zoom-src="images/10000000000004B2000000DACA25A4CE.png" /></td></tr></table>
+
+<ul>
+  <li>در [4]، نسخهٔ ۶ <bdi dir="ltr" class="odt-ltr-term">Java EE</bdi> را انتخاب می‌کنیم
+  </li>
+  <li>در [6]، پروژه ایجاد شده
+  </li>
+</ul>
+
+<p>در نمودار زیر، اپلیکیشن وب ایجادشده در کانتینر وب اجرا خواهد شد. این اپلیکیشن از <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> و [<bdi dir="ltr" class="odt-ltr-term">Metier</bdi>] استفاده می‌کند که به نوبه خود در کانتینر <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> سرور مستقر خواهند شد.</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004DB000000B28C048F11.png" width="622" height="89" style="display:inline-block; margin:4px;width:16.445cm;height:2.355cm;" class="odt-zoomable" data-zoom-src="images/10000000000004DB000000B28C048F11.png" /></td></tr></table>
+
+<p>برای اطمینان از اینکه برنامه وب ایجاد شده به کلاس‌های مرتبط با <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> و [<bdi dir="ltr" class="odt-ltr-term">Metier</bdi>] دسترسی دارد، ما [<bdi dir="ltr" class="odt-ltr-term">mv-pam-ws-ejb-metier-dao-eclipselink</bdi>] را به کتابخانه‌های برنامه وب اضافه می‌کنیم، وابستگی سرور <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> [<bdi dir="ltr" class="odt-ltr-term">mv-pam-ejb-metier-dao-eclipselink</bdi>]، که قبلاً در مورد آن بحث کرده‌ایم.</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004B700000174D78DC043.png" width="604" height="186" style="display:inline-block; margin:4px;width:15.968cm;height:4.921cm;" class="odt-zoomable" data-zoom-src="images/10000000000004B700000174D78DC043.png" /></td></tr></table>
+
+<ul>
+  <li>در [1]، یک پروژه را به وابستگی‌های پروژه وب اضافه می‌کنیم،
+  </li>
+  <li>در [2]، پروژه [<bdi dir="ltr" class="odt-ltr-term">mv-pam-ejb-metier-dao-eclipselink</bdi>] انتخاب می‌شود،
+  </li>
+  <li>در [3]، نوع وابستگی ejb است،
+  </li>
+  <li>در [4]، دامنه وابستگی <bdi dir="ltr" class="odt-ltr-term">provided</bdi> است، یعنی این وابستگی توسط محیط زمان اجرا فراهم خواهد شد،
+  </li>
+  <li>در [5]، وابستگی اضافه شده است.
+  </li>
+</ul>
+
+<p>برای ایجاد همان سرویس وب مانند قبل، باید:</p>
+<ul>
+  <li>ایجاد یک کلاس با تگ @<bdi dir="ltr" class="odt-ltr-term">Webservice</bdi>
+  </li>
+  <li>با دو متد <bdi dir="ltr" class="odt-ltr-term">calculerFeuilleSalaire</bdi> و <bdi dir="ltr" class="odt-ltr-term">findAllEmployes</bdi> که با @<bdi dir="ltr" class="odt-ltr-term">WebMethod</bdi> تگ شده‌اند
+  </li>
+</ul>
+
+<p>ما یک کلاس به نام [<bdi dir="ltr" class="odt-ltr-term">PamWsEjbMetier</bdi>] را در داخل یک پکیج به نام [<bdi dir="ltr" class="odt-ltr-term">pam.ws</bdi>] ایجاد می‌کنیم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000018D000000CBB80D1730.png" width="199" height="102" style="display:inline-block; margin:4px;width:5.253cm;height:2.686cm;" class="odt-zoomable" data-zoom-src="images/100000000000018D000000CBB80D1730.png" /></td></tr></table>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000010E000000838DA66CAD.png" width="189" height="92" style="display:inline-block; margin:4px;width:5.001cm;height:2.431cm;" class="odt-zoomable" data-zoom-src="images/100000000000010E000000838DA66CAD.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+
+<p>کلاس [<bdi dir="ltr" class="odt-ltr-term">PamWsEjbMetier</bdi>] به شرح زیر است:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-4-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-4-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-4-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-4-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-4-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-4-10">10</a></span>
+<span class="normal"><a href="#__codelineno-4-11">11</a></span>
+<span class="normal"><a href="#__codelineno-4-12">12</a></span>
+<span class="normal"><a href="#__codelineno-4-13">13</a></span>
+<span class="normal"><a href="#__codelineno-4-14">14</a></span>
+<span class="normal"><a href="#__codelineno-4-15">15</a></span>
+<span class="normal"><a href="#__codelineno-4-16">16</a></span>
+<span class="normal"><a href="#__codelineno-4-17">17</a></span>
+<span class="normal"><a href="#__codelineno-4-18">18</a></span>
+<span class="normal"><a href="#__codelineno-4-19">19</a></span>
+<span class="normal"><a href="#__codelineno-4-20">20</a></span>
+<span class="normal"><a href="#__codelineno-4-21">21</a></span>
+<span class="normal"><a href="#__codelineno-4-22">22</a></span>
+<span class="normal"><a href="#__codelineno-4-23">23</a></span>
+<span class="normal"><a href="#__codelineno-4-24">24</a></span>
+<span class="normal"><a href="#__codelineno-4-25">25</a></span>
+<span class="normal"><a href="#__codelineno-4-26">26</a></span>
+<span class="normal"><a href="#__codelineno-4-27">27</a></span>
+<span class="normal"><a href="#__codelineno-4-28">28</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="n">package</span><span class="w"> </span><span class="n">pam</span><span class="p">.</span><span class="n">ws</span><span class="p">;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="n">import</span><span class="w"> </span><span class="n">java</span><span class="p">.</span><span class="n">util</span><span class="p">.</span><span class="n">List</span><span class="p">;</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="n">import</span><span class="w"> </span><span class="n">javax</span><span class="p">.</span><span class="n">ejb</span><span class="p">.</span><span class="n">EJB</span><span class="p">;</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="n">import</span><span class="w"> </span><span class="n">javax</span><span class="p">.</span><span class="n">jws</span><span class="p">.</span><span class="n">WebMethod</span><span class="p">;</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a><span class="n">import</span><span class="w"> </span><span class="n">javax</span><span class="p">.</span><span class="n">jws</span><span class="p">.</span><span class="n">WebService</span><span class="p">;</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a><span class="n">import</span><span class="w"> </span><span class="n">jpa</span><span class="p">.</span><span class="n">Employe</span><span class="p">;</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a><span class="n">import</span><span class="w"> </span><span class="n">metier</span><span class="p">.</span><span class="n">FeuilleSalaire</span><span class="p">;</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a><span class="n">import</span><span class="w"> </span><span class="n">metier</span><span class="p">.</span><span class="n">IMetier</span><span class="p">;</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a><span class="n">import</span><span class="w"> </span><span class="n">metier</span><span class="p">.</span><span class="n">IMetierLocal</span><span class="p">;</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a>
+<a id="__codelineno-4-12" name="__codelineno-4-12"></a><span class="n">@WebService</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">PamWsEjbMetier</span><span class="w"> </span><span class="n">implements</span><span class="w"> </span><span class="n">IMetier</span><span class="p">{</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14"></a>
+<a id="__codelineno-4-15" name="__codelineno-4-15"></a><span class="w">  </span><span class="n">@EJB</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16"></a><span class="w">  </span><span class="k">private</span><span class="w"> </span><span class="n">IMetierLocal</span><span class="w"> </span><span class="n">metier</span><span class="p">;</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17"></a>
+<a id="__codelineno-4-18" name="__codelineno-4-18"></a><span class="w">  </span><span class="n">@WebMethod</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19"></a><span class="w">  </span><span class="k">public</span><span class="w"> </span><span class="n">FeuilleSalaire</span><span class="w"> </span><span class="nf">calculerFeuilleSalaire</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">SS</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">nbHeuresTravaillées</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">nbJoursTravaillés</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">metier</span><span class="p">.</span><span class="n">calculerFeuilleSalaire</span><span class="p">(</span><span class="n">SS</span><span class="p">,</span><span class="w"> </span><span class="n">nbHeuresTravaillées</span><span class="p">,</span><span class="w"> </span><span class="n">nbJoursTravaillés</span><span class="p">);</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22"></a>
+<a id="__codelineno-4-23" name="__codelineno-4-23"></a><span class="w">  </span><span class="n">@WebMethod</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24"></a><span class="w">  </span><span class="k">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Employe</span><span class="o">&gt;</span><span class="w"> </span><span class="n">findAllEmployes</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">metier</span><span class="p">.</span><span class="n">findAllEmployes</span><span class="p">();</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27"></a>
+<a id="__codelineno-4-28" name="__codelineno-4-28"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+  <li>خطوط ۷–۱۰: کلاس، کلاس‌هایی را از ماژول‌های <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> و [<bdi dir="ltr" class="odt-ltr-term">pam-serveurws-metier-dao-jpa-eclipselink</bdi>] وارد می‌کند که پروژه‌های <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> آن‌ها به وابستگی‌های پروژه اضافه شده‌اند.
+  </li>
+  <li>خط ۱۲: این کلاس یک سرویس وب است
+  </li>
+  <li>خط ۱۳: این کلاس رابط <bdi dir="ltr" class="odt-ltr-term">IMetier</bdi> را که در ماژول <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> تعریف شده است، پیاده‌سازی می‌کند
+  </li>
+  <li>خطوط ۱۸–۱۹: متد <bdi dir="ltr" class="odt-ltr-term">calculerFeuilleSalaire</bdi> به‌عنوان یک متد سرویس وب ارائه شده است
+  </li>
+  <li>خطوط ۲۳–۲۴: متد <bdi dir="ltr" class="odt-ltr-term">findAllEmployes</bdi> به عنوان یک متد سرویس وب ارائه شده است
+  </li>
+  <li>خطوط ۱۵–۱۶: رابط محلی <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> [<bdi dir="ltr" class="odt-ltr-term">Metier</bdi>] در فیلد در خط ۱۶ تزریق می‌شود. ما از رابط محلی استفاده می‌کنیم زیرا وب‌اپلیکیشن و ماژول <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> در همان <bdi dir="ltr" class="odt-ltr-term">JVM</bdi> اجرا می‌شوند.
+  </li>
+  <li>خطوط ۲۰ و ۲۵: متدهای <bdi dir="ltr" class="odt-ltr-term">calculerFeuilleSalaire</bdi> و <bdi dir="ltr" class="odt-ltr-term">findAllEmployes</bdi> پردازش خود را به متدهای هم‌نام در کلاس <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> [<bdi dir="ltr" class="odt-ltr-term">Metier</bdi>] واگذار می‌کنند. بنابراین این کلاس تنها برای در دسترس قرار دادن متدهای <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> و [<bdi dir="ltr" class="odt-ltr-term">Metier</bdi>] به کلاینت‌های راه دور به عنوان متدهای سرویس وب عمل می‌کند.
+  </li>
+</ul>
+
+<p>در <bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi>، اپلیکیشن وب به‌عنوان ارائه‌دهنده یک سرویس وب شناسایی می‌شود:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000528000000CFD9D948D5.png" width="660" height="104" style="display:inline-block; margin:4px;width:17.463cm;height:2.739cm;" class="odt-zoomable" data-zoom-src="images/1000000000000528000000CFD9D948D5.png" /></td></tr></table>
+
+<p>برای استقرار سرویس وب بر روی سرور <bdi dir="ltr" class="odt-ltr-term">GlassFish</bdi>، ما باید هر دو را مستقر کنیم:</p>
+<ul>
+  <li>ماژول وب در کانتینر وب سرور
+  </li>
+  <li>ماژول <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> را در کان<bdi dir="ltr" class="odt-ltr-term">tejner EJB</bdi> سرور
+  </li>
+</ul>
+
+<p>برای این کار، باید یک برنامه از نوع [<bdi dir="ltr" class="odt-ltr-term">Enterprise Application</bdi>] ایجاد کنیم که هر دو ماژول را همزمان مستقر کند. برای این کار، هر دو پروژه باید در <bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi> [2] بارگذاری شوند.</p>
+<p>پس از انجام این کار، یک پروژه جدید [3] ایجاد می‌کنیم.</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000492000000D5B56F9F84.png" width="585" height="107" style="display:inline-block; margin:4px;width:15.478cm;height:2.819cm;" class="odt-zoomable" data-zoom-src="images/1000000000000492000000D5B56F9F84.png" /></td></tr></table>
+
+<ul>
+  <li>در [4]، نوع پروژه را [<bdi dir="ltr" class="odt-ltr-term">Enterprise Application</bdi>] انتخاب می‌کنیم.
+  </li>
+  <li>در [5]، پروژه را نام‌گذاری می‌کنیم
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004E0000000FB447DF287.png" width="624" height="126" style="display:inline-block; margin:4px;width:16.51cm;height:3.321cm;" class="odt-zoomable" data-zoom-src="images/10000000000004E0000000FB447DF287.png" /></td></tr></table>
+
+<ul>
+  <li>در [6]، پروژه را پیکربندی می‌کنیم. نسخهٔ جاوا برای <bdi dir="ltr" class="odt-ltr-term">EE</bdi>، جاوا <bdi dir="ltr" class="odt-ltr-term">EE</bdi> 6 خواهد بود. یک پروژهٔ سازمانی می‌تواند با دو ماژول ایجاد شود: یک ماژول <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> و یک ماژول وب. در اینجا، پروژهٔ سازمانی، ماژول وب و ماژول <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> را که قبلاً ایجاد و در <bdi dir="ltr" class="odt-ltr-term">NetBeans</bdi> بارگذاری شده‌اند، در بر می‌گیرد. بنابراین، ما درخواست ایجاد هیچ ماژول جدیدی را نداریم.
+  </li>
+  <li>در [7]، پروژهٔ سازمانی [<bdi dir="ltr" class="odt-ltr-term">mv-pam-webapp-ear</bdi>] همان‌طور که توضیح داده شد ایجاد می‌شود. یک پروژهٔ <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> دیگر، [<bdi dir="ltr" class="odt-ltr-term">mv-pam-webapp</bdi>]، همزمان ایجاد شد. ما با این پروژه سر و کار نخواهیم داشت.
+  </li>
+  <li>در [8]، ما وابستگی‌ها را به پروژه سازمانی اضافه می‌کنیم
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004070000017EC5C22964.png" width="516" height="191" style="display:inline-block; margin:4px;width:13.64cm;height:5.054cm;" class="odt-zoomable" data-zoom-src="images/10000000000004070000017EC5C22964.png" /></td></tr></table>
+
+<ul>
+  <li>در [9]، پروژه وب از نوع <bdi dir="ltr" class="odt-ltr-term">WAR</bdi> را اضافه می‌کنیم،
+  </li>
+  <li>در [10]، پروژه نوع <bdi dir="ltr" class="odt-ltr-term">EJB EJB</bdi> را اضافه می‌کنیم،
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000028B000000B061EBEB8F.png" width="326" height="88" style="display:inline-block; margin:4px;width:8.613cm;height:2.328cm;" class="odt-zoomable" data-zoom-src="images/100000000000028B000000B061EBEB8F.png" /></td></tr></table>
+
+<ul>
+  <li>در [11]، پروژه سازمانی به همراه دو وابستگی آن.
+  </li>
+</ul>
+
+<p>ما پروژهٔ سازمانی را با استفاده از «پاک‌سازی و ساخت» (<bdi dir="ltr" class="odt-ltr-term">Clean and Build</bdi>) می‌سازیم. تقریباً آمادهٔ استقرار آن روی سرور <bdi dir="ltr" class="odt-ltr-term">GlassFish</bdi> هستیم. پیش از انجام این کار، ممکن است لازم باشد هر برنامه‌ای را که قبلاً روی سرور بارگذاری شده است تخلیه کنید تا از تداخل نام احتمالی بین <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> و [11] جلوگیری شود:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000051800000156BF35BFB2.png" width="652" height="171" style="display:inline-block; margin:4px;width:17.251cm;height:4.524cm;" class="odt-zoomable" data-zoom-src="images/100000000000051800000156BF35BFB2.png" /></td></tr></table>
+
+<p>سرور <bdi dir="ltr" class="odt-ltr-term">MySQL</bdi> باید در حال اجرا باشد و پایگاه داده [<bdi dir="ltr" class="odt-ltr-term">dbpam</bdi>_eclipselink] باید موجود و حاوی داده‌ها باشد. پس از انجام این کار، می‌توان برنامه سازمانی را به عنوان [12] مستقر کرد. در [13]، می‌توانید ببینید که در واقع بر روی سرور <bdi dir="ltr" class="odt-ltr-term">GlassFish</bdi> مستقر شده است.</p>
+<p>ما می‌توانیم سرویس وبی را که به‌تازگی مستقر شده است، آزمایش کنیم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000050D000001F4986C6214.png" width="647" height="250" style="display:inline-block; margin:4px;width:17.106cm;height:6.615cm;" class="odt-zoomable" data-zoom-src="images/100000000000050D000001F4986C6214.png" /></td></tr></table>
+
+<ul>
+  <li>در [1]، ما درخواست می‌کنیم سرویس وب [<bdi dir="ltr" class="odt-ltr-term">PamWsEjbMetier</bdi>] را آزمایش کنیم
+  </li>
+  <li>به [2]، صفحهٔ تست. انجام تست‌ها را به خواننده واگذار می‌کنیم.
+  </li>
+</ul>
+
+<p><span id="refheading87537112820228" name="refheading87537112820228" class="odt-bookmark-anchor"></span></p>
+<h3 id="822">8.2.2. <span style="color: #4f81bd">سمت کلاینت</span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<p><strong>وظیفه</strong>: با دنبال کردن رویه‌ای که در بخش<a href="#client-console-wsejb"><u><span style="color: #0563c1"> 8.1.2.1</span></u></a> شرح داده شده است، یک کلاینت کنسولی برای سرویس وب قبلی بسازید.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p><span id="refheading87539112820228" name="refheading87539112820228" class="odt-bookmark-anchor"></span></p>
+<h2 id="83-spring-tomcat">8.3. <span style="color: #4f81bd">سرویس وب با <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> و <bdi dir="ltr" class="odt-ltr-term">Tomcat</bdi> پیاده‌سازی شده است</span></h2>
+<p>اکنون معماری زیر را در نظر می‌گیریم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000414000000BE6BCDD591.png" width="522" height="95" style="display:inline-block; margin:4px;width:13.811cm;height:2.514cm;" class="odt-zoomable" data-zoom-src="images/1000000000000414000000BE6BCDD591.png" /></td></tr></table>
+
+<p>سرویس وب توسط یک برنامه وب که در داخل محفظه وب سرور <bdi dir="ltr" class="odt-ltr-term">Tomcat</bdi> اجرا می‌شود، ارائه می‌شود. معماری برنامه به شرح زیر خواهد بود:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000047D00000109F0CE9BF7.png" width="575" height="133" style="display:inline-block; margin:4px;width:15.201cm;height:3.507cm;" class="odt-zoomable" data-zoom-src="images/100000000000047D00000109F0CE9BF7.png" /></td></tr></table>
+
+<p>ما بر روی پروژه [<bdi dir="ltr" class="odt-ltr-term">mv-pam-spring-hibernate</bdi>] که در بخش<a href="nskhh-1-mmry-spryng--jpa.html#pam-console-spring-hibernate"><u><span style="color: #0563c1"> 5.11</span></u></a> ایجاد شده است، کار خواهیم کرد:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000000AA000000FF7275C3CC.png" width="119" height="178" style="display:inline-block; margin:4px;width:3.15cm;height:4.72cm;" class="odt-zoomable" data-zoom-src="images/10000000000000AA000000FF7275C3CC.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+
+<p><span id="refheading875351128202281" name="refheading875351128202281" class="odt-bookmark-anchor"></span></p>
+<h3 id="831">8.3.1. <span style="color: #4f81bd">سویٔل سرور</span></h3>
+<p>ما یک برنامه وب <bdi dir="ltr" class="odt-ltr-term">Maven</bdi> به نام [<bdi dir="ltr" class="odt-ltr-term">mv-pam-ws-spring-tomcat</bdi>] [1] ایجاد می‌کنیم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002FA0000015F33EBFA27.png" width="381" height="176" style="display:inline-block; margin:4px;width:10.081cm;height:4.644cm;" class="odt-zoomable" data-zoom-src="images/10000000000002FA0000015F33EBFA27.png" /></td></tr></table>
+
+<p>ما فایل [<bdi dir="ltr" class="odt-ltr-term">pom.xml</bdi>] را برای شامل کردن وابستگی‌های زیر اصلاح می‌کنیم:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">${project.groupId}</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-pam-spring-hibernate</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">${project.version}</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">&lt;!--وابستگی‌های Apache CXF --&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">org.apache.cxf</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">cxf-rt-frontend-jaxws</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">2.2.12</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">org.apache.cxf</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">cxf-rt-transports-http</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">2.2.12</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li>خطوط ۳–۷: وابستگی به پروژه [<bdi dir="ltr" class="odt-ltr-term">spring-pam-jpa-hibernate</bdi>]،
+  </li>
+  <li>خطوط ۸–۱۷: وابستگی‌ها به فریم‌ورک آپاچی <bdi dir="ltr" class="odt-ltr-term">CXF</bdi> و [<bdi dir="ltr" class="odt-ltr-term">http://cxf.apache.org/</bdi>]. این فریم‌ورک ایجاد سرویس‌های وب را تسهیل می‌کند.
+  </li>
+</ul>
+
+<p>این فایل، [<bdi dir="ltr" class="odt-ltr-term">pom.xml</bdi>]، وابستگی‌های متعددی را معرفی می‌کند، [2].</p>
+<p>بیایید به معماری برنامه بازگردیم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000004B000000108B7CFCD39.png" width="600" height="132" style="display:inline-block; margin:4px;width:15.875cm;height:3.493cm;" class="odt-zoomable" data-zoom-src="images/10000000000004B000000108B7CFCD39.png" /></td></tr></table>
+
+<p>فراخوانی‌های سرویس وبی که قصد ساخت آن را داریم توسط یک سرولت از فریم‌ورک <bdi dir="ltr" class="odt-ltr-term">CXF</bdi> مدیریت می‌شوند. این موضوع در فایل [<bdi dir="ltr" class="odt-ltr-term">WEB-INF / web.xml</bdi>] به شرح زیر منعکس شده است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;?</span><span style="color:#3f7f7f">xml</span> <span style="color:#7f007f">version</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;1.0&quot;</span> <span style="color:#7f007f">encoding</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;UTF-8&quot;</span><span style="color:#008080">?&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">web-app</span> <span style="color:#7f007f">version</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;2.5&quot;</span> <span style="color:#7f007f">xmlns</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://java.sun.com/xml/ns/javaee&quot;</span> <span style="color:#7f007f">xmlns:xsi</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span> <span style="color:#7f007f">xsi:schemaLocation</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd&quot;</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">display-name</span><span style="color:#008080">&gt;</span><span style="color:#000000">mv-pam-ws-spring-tomcat</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">display-name</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">listener</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">listener-class</span><span style="color:#008080">&gt;</span><span style="color:#000000">org.springframework.web.context.ContextLoaderListener</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">listener-class</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">listener</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;!--  پیکربندی CXF --&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">servlet</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">servlet-name</span><span style="color:#008080">&gt;</span><span style="color:#000000">CXFServlet</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">servlet-name</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">servlet-class</span><span style="color:#008080">&gt;</span><span style="color:#000000">org.apache.cxf.transport.servlet.CXFServlet</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">servlet-class</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">load-on-startup</span><span style="color:#008080">&gt;</span><span style="color:#000000">1</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">load-on-startup</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">servlet</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">servlet-mapping</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">servlet-name</span><span style="color:#008080">&gt;</span><span style="color:#000000">CXFServlet</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">servlet-name</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    &lt;url-pattern&gt;/ws/*&lt;/url-pattern&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">servlet-mapping</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">session-config</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">session-timeout</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      30</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">session-timeout</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">session-config</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">welcome-file-list</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">welcome-file</span><span style="color:#008080">&gt;</span><span style="color:#000000">index.jsp</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">welcome-file</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">welcome-file-list</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">web-app</span><span style="color:#008080">&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li>چارچوب <bdi dir="ltr" class="odt-ltr-term">CXF</bdi> به <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> وابسته است. خطوط ۴–۶: یک <bdi dir="ltr" class="odt-ltr-term">listener</bdi> اعلام می‌شود. کلاس متناظر همزمان با بارگذاری برنامه وب بارگذاری خواهد شد. این کلاس از فایل پیکربندی <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> به آدرس [<bdi dir="ltr" class="odt-ltr-term">WEB-INF / applicationContext.xml</bdi>] استفاده می‌کند:
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000146000000DE42FA5EF3.png" width="163" height="111" style="display:inline-block; margin:4px;width:4.313cm;height:2.937cm;" class="odt-zoomable" data-zoom-src="images/1000000000000146000000DE42FA5EF3.png" /></td></tr></table>
+
+<ul>
+  <li>خطوط ۸–۱۲: سرولتی به نام <bdi dir="ltr" class="odt-ltr-term">CXF</bdi> که درخواست‌های مربوط به سرویس وبی را که قصد داریم ایجاد کنیم، مدیریت خواهد کرد،
+  </li>
+  <li>خطوط ۱۳–۱۶: درخواست‌های با شکل /<bdi dir="ltr" class="odt-ltr-term">ws/</bdi>* توسط <bdi dir="ltr" class="odt-ltr-term">servlet CXF</bdi> پردازش خواهند شد. سایر موارد توسط <bdi dir="ltr" class="odt-ltr-term">CXF</bdi> پردازش نخواهند شد.
+  </li>
+</ul>
+
+<p>برای تعریف سرویس وب، یک رابط و پیاده‌سازی آن را تعریف می‌کنیم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000134000000DE737F936F.png" width="154" height="111" style="display:inline-block; margin:4px;width:4.075cm;height:2.937cm;" class="odt-zoomable" data-zoom-src="images/1000000000000134000000DE737F936F.png" /></td></tr></table>
+
+<p>رابط [<bdi dir="ltr" class="odt-ltr-term">IWsMetier</bdi>] به شرح زیر خواهد بود:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> pam.ws;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> javax.jws.WebService;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> metier.IMetier;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#646464">@</span><span style="color:#000000">WebService</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">interface</span><span style="color:#000000"> IWsMetier </span><span style="font-weight:bold;color:#7f0055">extends</span><span style="color:#000000"> IMetier{</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خط ۷: رابط [<bdi dir="ltr" class="odt-ltr-term">IWsMetier</bdi>] از رابط [<bdi dir="ltr" class="odt-ltr-term">IMetier</bdi>] در لایه [<bdi dir="ltr" class="odt-ltr-term">métier</bdi>] پروژه [<bdi dir="ltr" class="odt-ltr-term">mv-pam-spring-hibernate</bdi>]، مشتق می‌شود،
+  </li>
+  <li>خط ۶: رابط [<bdi dir="ltr" class="odt-ltr-term">IWsMetier</bdi>] یک سرویس وب است.
+  </li>
+</ul>
+
+<p>کلاس پیاده‌سازی این رابط به شرح زیر است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> pam.ws;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.List;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> javax.jws.WebMethod;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> javax.jws.WebService;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> jpa.Employe;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> metier.FeuilleSalaire;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> metier.IMetier;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#646464">@</span><span style="color:#000000">WebService</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> PamWsMetier </span><span style="font-weight:bold;color:#7f0055">implements</span><span style="color:#000000"> IWsMetier {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">//لایه کسب‌وکار</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> IMetier metier;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// سازنده</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> PamWsMetier(){</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#646464">@</span><span style="color:#000000">WebMethod</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> FeuilleSalaire calculerFeuilleSalaire(String SS, </span><span style="font-weight:bold;color:#7f0055">double</span><span style="color:#000000"> nbHeuresTravaillees, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> nbJoursTravailles) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> metier.calculerFeuilleSalaire(SS, nbHeuresTravaillees, nbJoursTravailles);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#646464">@</span><span style="color:#000000">WebMethod</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> List&lt;Employe&gt; findAllEmployes() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> metier.findAllEmployes();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// گیرنده و تنظیم‌کننده</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> setMetier(IMetier metier) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.metier = metier;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خط ۱۱: کلاس [<bdi dir="ltr" class="odt-ltr-term">PamWsMetier</bdi>] رابط تعریف‌شده در بالا را پیاده‌سازی می‌کند،
+  </li>
+  <li>خط ۱۰: کلاس را به‌عنوان یک سرویس وب تعریف می‌کند،
+  </li>
+  <li>خط ۱۴: لایه [<bdi dir="ltr" class="odt-ltr-term">métier</bdi>] توسط <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> تزریق خواهد شد،
+  </li>
+  <li>خطوط ۲۱ و ۲۶: آناوتیشن @<bdi dir="ltr" class="odt-ltr-term">WebMethod</bdi> یک متد را به عنوان متدی که توسط سرویس وب ارائه می‌شود، مشخص می‌کند،
+  </li>
+  <li>خطوط ۲۳ و ۲۸: متدها با استفاده از لایه [<bdi dir="ltr" class="odt-ltr-term">métier</bdi>] پیاده‌سازی شده‌اند.
+  </li>
+</ul>
+
+<p>اکنون باید محتویات فایل پیکربندی <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> با نام [<bdi dir="ltr" class="odt-ltr-term">applicationContext.xml</bdi>] را تعریف کنیم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000148000000DC6030EEF4.png" width="164" height="110" style="display:inline-block; margin:4px;width:4.339cm;height:2.91cm;" class="odt-zoomable" data-zoom-src="images/1000000000000148000000DC6030EEF4.png" /></td></tr></table>
+
+<p>محتویات آن به شرح زیر است:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#800080">&lt;beans</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">xmlns</span><span style="color:#800080">=&quot;</span><span style="color:#000080">http://www.springframework.org/schema/beans</span><span style="color:#800080">&quot;</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">xmlns:xsi</span><span style="color:#800080">=&quot;</span><span style="color:#000080">http://www.w3.org/2001/XMLSchema-instance</span><span style="color:#800080">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008080">       </span><span style="color:#808000">xmlns:tx</span><span style="color:#800080">=&quot;</span><span style="color:#000080">http://www.springframework.org/schema/tx</span><span style="color:#800080">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008080">       </span><span style="color:#808000">xmlns:jaxws</span><span style="color:#800080">=&quot;</span><span style="color:#000080">http://cxf.apache.org/jaxws</span><span style="color:#800080">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008080">       </span><span style="color:#808000">xsi:schemaLocation</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">http://www.springframework.org/schema/beans </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">       http://www.springframework.org/schema/beans/spring-beans-2.0.xsd </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">       http://www.springframework.org/schema/tx </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">       http://www.springframework.org/schema/tx/spring-tx-2.0.xsd</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">       http://cxf.apache.org/jaxws</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">       http://cxf.apache.org/schemas/jaxws.xsd&quot;&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">&lt;!-- آپاچی CXF --&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#800080">&lt;import</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">resource</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">classpath:META-INF/cxf/cxf.xml</span><span style="color:#800080">&quot;</span><span style="font-style:italic;color:#008080"> </span><span style="color:#800080">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#800080">&lt;import</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">resource</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">classpath:META-INF/cxf/cxf-extension-soap.xml</span><span style="color:#800080">&quot;</span><span style="font-style:italic;color:#008080"> </span><span style="color:#800080">/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#800080">&lt;import</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">resource</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">classpath:META-INF/cxf/cxf-servlet.xml</span><span style="color:#800080">&quot;</span><span style="font-style:italic;color:#008080"> </span><span style="color:#800080">/&gt;</span><span style="color:#000000">  </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">&lt;!-- لایه‌های پایین‌تر --&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#800080">&lt;import</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">resource</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">classpath:spring-config-metier-dao.xml</span><span style="color:#800080">&quot;</span><span style="font-style:italic;color:#008080"> </span><span style="color:#800080">/&gt;</span><span style="color:#000000">  </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">&lt;!-- سرویس وب --&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#800080">&lt;bean</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">id</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">wsMetier</span><span style="color:#800080">&quot;</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">class</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">pam.ws.PamWsMetier</span><span style="color:#800080">&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#800080">&lt;property</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">name</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">metier</span><span style="color:#800080">&quot;</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">ref</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">metier</span><span style="color:#800080">&quot;/&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#800080">&lt;/bean&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#800080">&lt;jaxws:endpoint</span><span style="font-style:italic;color:#008080"> </span><span style="color:#808000">id</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">wsmetier</span><span style="color:#800080">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008080">                  </span><span style="color:#808000">implementor</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">#wsMetier</span><span style="color:#800080">&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic;color:#008080">                  </span><span style="color:#808000">address</span><span style="color:#800080">=&quot;</span><span style="color:#0000ff">/metier</span><span style="color:#800080">&quot;&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#800080">&lt;/jaxws:endpoint&gt;</span><span style="color:#000000">  </span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&lt;/beans&gt;</span></span>
+</code></pre></div>
+
+<ul>
+  <li>خطوط ۱۳–۱۵: فایل‌های پیکربندی آپاچی <bdi dir="ltr" class="odt-ltr-term">CXF</bdi> وارد می‌شوند. این فایل‌ها در <bdi dir="ltr" class="odt-ltr-term">Classpath</bdi> پروژه (ویژگی <bdi dir="ltr" class="odt-ltr-term">classpath</bdi>) جستجو می‌شوند،
+  </li>
+  <li>خطوط ۴، ۹، ۱۰: فضاهای نام مخصوص آپاچی <bdi dir="ltr" class="odt-ltr-term">CXF</bdi> اعلام می‌شوند،
+  </li>
+  <li>خط ۱۸: فایل پیکربندی <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> از پروژه [<bdi dir="ltr" class="odt-ltr-term">mv-pam-spring-hibernate</bdi>] وارد می‌شود،
+  </li>
+  <li>خطوط 21–23: تعریف کردن بیون سرویس وب با وابستگی آن به لایه [<bdi dir="ltr" class="odt-ltr-term">métier</bdi>] (خط 22)،
+  </li>
+  <li>خطوط ۲۴–۲۷: خود سرویس وب را تعریف می‌کنند،
+    <ul>
+      <li>خط ۲۵: بین (<bdi dir="ltr" class="odt-ltr-term">Bean</bdi>) اسپرینگ که وب سرویس را پیاده‌سازی می‌کند، همان است که در خط ۲۱ تعریف شده است؛
+      </li>
+      <li>خط ۲۶: مسیری را که سرویس وب تحت آن در دسترس خواهد بود تعریف می‌کند، در این مورد /<bdi dir="ltr" class="odt-ltr-term">metier.</bdi> با ترکیب با فرمت مورد نیاز برای <bdi dir="ltr" class="odt-ltr-term">URL</bdi>هایی که توسط آپاچی پردازش می‌شوند (به فایل <bdi dir="ltr" class="odt-ltr-term">web.xml</bdi> مراجعه کنید)، این <bdi dir="ltr" class="odt-ltr-term">URL</bdi> به /<bdi dir="ltr" class="odt-ltr-term">ws/metier</bdi> تبدیل می‌شود.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>پروژه ما آماده اجرا است. ما آن را اجرا می‌کنیم و در یک مرورگر <bdi dir="ltr" class="odt-ltr-term">URL</bdi> و [<bdi dir="ltr" class="odt-ltr-term">http://localhost:8080/mv-pam-ws-spring-tomcat/ws</bdi>] را درخواست می‌کنیم:</p>
+<p><img src="images/100000000000032F000000F061A608F9.png" width="570" height="168" style="width:15.09cm;height:4.45cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000032F000000F061A608F9.png" /></p>
+<p>صفحه تمام سرویس‌های وب راه‌اندازی‌شده را فهرست می‌کند. در این مورد، تنها یک سرویس وجود دارد. ما لینک <bdi dir="ltr" class="odt-ltr-term">WSDL</bdi> را دنبال می‌کنیم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000046900000328392B7390.png" width="565" height="404" style="display:inline-block; margin:4px;width:14.937cm;height:10.689cm;" class="odt-zoomable" data-zoom-src="images/100000000000046900000328392B7390.png" /></td></tr></table>
+
+<p>متن نمایش داده شده، [1]، از فایلی به نام <bdi dir="ltr" class="odt-ltr-term">XML</bdi> گرفته شده است که عملکرد سرویس وب، نحوه فراخوانی آن و پاسخ‌هایی را که بازمی‌گرداند، تعریف می‌کند. توجه کنید که در این فایل، <bdi dir="ltr" class="odt-ltr-term">WSDL</bdi>، به <bdi dir="ltr" class="odt-ltr-term">URL</bdi> و [2] اشاره شده است. همهٔ کلاینت‌های سرویس وب باید این موضوع را بدانند.</p>
+<p><span id="refheading875371128202281" name="refheading875371128202281" class="odt-bookmark-anchor"></span></p>
+<h3 id="832">8.3.2. <span style="color: #4f81bd">طرف مشتری</span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<p><strong>وظیفه</strong>: با دنبال کردن رویه‌ای که در بخش<a href="#client-console-wsejb"><u><span style="color: #0563c1"> 8.1.2.1</span></u></a> توضیح داده شده است، یک کلاینت کنسولی برای سرویس وب فوق‌الذکر بسازید.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p><strong>توجه</strong>: برای مشخص کردن <bdi dir="ltr" class="odt-ltr-term">URL</bdi> از فایل <bdi dir="ltr" class="odt-ltr-term">WSDL</bdi> سرویس وب، مراحل زیر را دنبال کنید:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000003E00000014409F91F1E.png" width="496" height="162" style="display:inline-block; margin:4px;width:13.123cm;height:4.286cm;" class="odt-zoomable" data-zoom-src="images/10000000000003E00000014409F91F1E.png" /></td></tr></table>
+
+<p>[3] را روی مقداری که قبلاً در [2] به عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> ثبت شده بود، تنظیم کنید.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        این آموزش-دوره، نوشته شده توسط <strong>سرژ تاھِ</strong>، در دسترس عموم قرار گرفته است تحت شرایط <em>اعلام نام – عدم استفاده تجاری – اشتراک گذاری مساوی 3.0 بدون تغییر</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

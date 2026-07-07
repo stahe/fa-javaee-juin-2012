@@ -1,0 +1,846 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/fa-javaee-juin-2012/mmry-lyhy-ykh-brnmh-jw.html">
+      
+      
+        <link rel="prev" href="mqdmh.html">
+      
+      
+        <link rel="next" href="bzrhy-mwrd-stfdh-dr-yn-snd.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>2. معماری لایه‌ای یک برنامهٔ جاوا - مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish" class="md-header__button md-logo" aria-label="مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. معماری لایه‌ای یک برنامهٔ جاوا
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="تغییر به حالت تاریک"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="تغییر به حالت تاریک" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="تغییر به حالت روشن"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="تغییر به حالت روشن" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/fa-javaee-juin-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish" class="md-nav__button md-logo" aria-label="مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    مقدمه‌ای بر Java EE با محیط توسعه NetBeans و سرور برنامه GlassFish
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/fa-javaee-juin-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خوش آمدید
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mqdmh.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. مقدمه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="mmry-lyhy-ykh-brnmh-jw.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. معماری لایه‌ای یک برنامهٔ جاوا
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bzrhy-mwrd-stfdh-dr-yn-snd.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. ابزارهای مورد استفاده در این سند
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="jpa--khlhy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. JPA : خلاصه‌ای
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-1-mmry-spryng--jpa.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. نسخهٔ ۱: معماری اسپرینگ / JPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-2-mmry-openejb--jpa.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. نسخهٔ ۲: معماری OpenEJB / JPA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-3-ntql-brnmh-pam-bh-srwr-brnmh-glassfish.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. نسخه ۳: انتقال برنامه PAM به سرور برنامه GlassFish
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-4---khlyntsrwr-dr-mmry-srwys-wb.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. نسخهٔ ۴ – کلاینت/سرور در معماری سرویس وب
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mqdmhy-br-java-server-faces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. مقدمه‌ای بر Java Server Faces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-5---brnmh-wb-pam--jsf.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. نسخه ۵ – برنامه وب PAM / JSF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-6---dm-lyh-wb-dr-mmry-shlyh-jsf--ejb.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. نسخهٔ ۶ – ادغام لایهٔ وب در معماری سه‌لایه JSF / EJB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-7---plykhyshn-wb-chndnmychndfhy-pam.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. نسخه ۷ – اپلیکیشن وب چندنمای/چندصفحه‌ای PAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-8-ntql-brnmh-bh-my-springtomcat.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. نسخه ۸: انتقال برنامه به محیط Spring/Tomcat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nskhh-9-pydhszy-lyh-wb-b-primefaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. نسخه ۹: پیاده‌سازی لایه وب با PrimeFaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="architecture-en-couches" name="architecture-en-couches" class="odt-bookmark-anchor"></span>
+<span id="refheading87347112820228" name="refheading87347112820228" class="odt-bookmark-anchor"></span></p>
+<h1 id="2">2. <span style="color: #365f91">معماری لایه‌ای یک برنامهٔ جاوا</span></h1>
+<p>یک برنامهٔ جاوا اغلب به لایه‌ها تقسیم می‌شود که هر یک نقش کاملاً مشخصی دارند. بیایید یک معماری رایج را در نظر بگیریم: معماری سه‌لایه:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000006E80000011C9BFD876E.png" width="680" height="109" style="display:inline-block; margin:4px;width:17.999cm;height:2.891cm;" class="odt-zoomable" data-zoom-src="images/10000000000006E80000011C9BFD876E.png" /></td></tr></table>
+
+<ul>
+  <li>لایه [1]، که در اینجا با نام [ui] (رابط کاربری) ذکر شده است، لایه‌ای است که از طریق یک رابط کاربری گرافیکی <bdi dir="ltr" class="odt-ltr-term">Swing</bdi>، یک رابط کنسول یا یک رابط وب با کاربر تعامل دارد. نقش آن ارائه داده‌ها از کاربر به لایه [2] یا نمایش داده‌های ارائه‌شده توسط لایه [2] به کاربر است.
+  </li>
+  <li>لایه [2]، که در اینجا با نام [<bdi dir="ltr" class="odt-ltr-term">metier</bdi>] ذکر می‌شود، لایه‌ای است که قواعد کسب‌وکار موسوم به <bdi dir="ltr" class="odt-ltr-term">c.a.d</bdi> را اعمال می‌کند. منطق خاص برنامه، بدون آنکه نگران باشد داده‌های ورودی از کجا می‌آیند یا نتایج تولیدشده به کجا می‌روند.
+  </li>
+  <li>لایه [3]، که در اینجا با نام [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] (ابژه دسترسی به داده) ذکر شده است، لایه‌ای است که داده‌های از پیش ذخیره‌شده (فایل‌ها، پایگاه‌های داده، ...) و که برخی از نتایج ارائه‌شده توسط لایه [2] را ذخیره می‌کند.
+  </li>
+</ul>
+
+<p>روش‌های مختلفی برای پیاده‌سازی لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] وجود دارد. بیایید چند مورد از آن‌ها را بررسی کنیم:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000074E000001438203730E.png" width="680" height="117" style="display:inline-block; margin:4px;width:17.999cm;height:3.108cm;" class="odt-zoomable" data-zoom-src="images/100000000000074E000001438203730E.png" /></td></tr></table>
+
+<p>لایه [<bdi dir="ltr" class="odt-ltr-term">JDBC</bdi>] که در بالا ذکر شد، لایه استاندارد مورد استفاده در جاوا برای دسترسی به پایگاه‌های داده است. این لایه، لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] را از لایه <bdi dir="ltr" class="odt-ltr-term">SGBD</bdi> که مدیریت پایگاه داده را بر عهده دارد، ایزوله می‌کند. از نظر تئوری، امکان تغییر لایه <bdi dir="ltr" class="odt-ltr-term">SGBD</bdi> بدون تغییر کد در لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] وجود دارد. با وجود این مزیت، لایه‌های <bdi dir="ltr" class="odt-ltr-term">API</bdi> و <bdi dir="ltr" class="odt-ltr-term">JDBC</bdi> دارای معایب خاصی هستند:</p>
+<ul>
+  <li>تمام عملیات روی <bdi dir="ltr" class="odt-ltr-term">SGBD</bdi> ممکن است باعث ایجاد استثنای بررسی‌شده <bdi dir="ltr" class="odt-ltr-term">SQLException</bdi> شود. این امر کد فراخوانی‌کننده (در این مورد لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>]) را مجبور می‌کند تا آن‌ها را در بلوک‌های <bdi dir="ltr" class="odt-ltr-term">try/catch</bdi> قرار دهد و در نتیجه کد را نسبتاً پیچیده می‌کند.
+  </li>
+  <li>لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] به طور کامل از لایه <bdi dir="ltr" class="odt-ltr-term">SGBD</bdi> مستقل نیست. برای مثال، لایه دوم دارای روش‌های اختصاصی برای تولید خودکار مقادیر کلید اصلی است که لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] نمی‌تواند آنها را نادیده بگیرد. بنابراین، هنگام درج یک رکورد:
+    <ul>
+      <li>با <bdi dir="ltr" class="odt-ltr-term">Oracle</bdi>، لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] باید ابتدا مقداری را برای کلید اصلی رکورد دریافت کند و سپس رکورد را درج نماید.
+      </li>
+      <li>در سرور <bdi dir="ltr" class="odt-ltr-term">SQL</bdi>، لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] رکورد را درج می‌کند، که به طور خودکار یک مقدار کلید اصلی توسط لایه <bdi dir="ltr" class="odt-ltr-term">SGBD</bdi> به آن اختصاص داده می‌شود؛ این مقدار سپس به لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] ارسال می‌شود.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>این تفاوت‌ها را می‌توان از طریق استفاده از رویه‌های ذخیره‌شده برطرف کرد. در مثال قبلی، لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] یک رویه ذخیره‌شده را در <bdi dir="ltr" class="odt-ltr-term">Oracle</bdi> یا سرور <bdi dir="ltr" class="odt-ltr-term">SQL</bdi> فراخوانی خواهد کرد که ویژگی‌های خاص لایه <bdi dir="ltr" class="odt-ltr-term">SGBD</bdi> را در نظر می‌گیرد. این موارد از لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] پنهان خواهند ماند. با این حال، در حالی که تغییر لایه <bdi dir="ltr" class="odt-ltr-term">SGBD</bdi> مستلزم بازنویسی لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] نخواهد بود، اما همچنان مستلزم بازنویسی رویه‌های ذخیره‌شده است. این ممکن است یک مانع بزرگ تلقی نشود.</p>
+<p>تلاش‌های متعددی برای جدا کردن لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] از جنبه‌های اختصاصی <bdi dir="ltr" class="odt-ltr-term">SGBD</bdi> انجام شده است. یکی از راه‌حل‌هایی که در سال‌های اخیر در این زمینه بسیار موفق بوده، <strong><bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi></strong> است:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000074F0000011BD92904A5.png" width="680" height="103" style="display:inline-block; margin:4px;width:17.999cm;height:2.722cm;" class="odt-zoomable" data-zoom-src="images/100000000000074F0000011BD92904A5.png" /></td></tr></table>
+
+<p>لایه [<bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi>] بین لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] که توسط توسعه‌دهنده نوشته شده و لایه [<bdi dir="ltr" class="odt-ltr-term">JDBC</bdi>] قرار دارد. <bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi> یک <bdi dir="ltr" class="odt-ltr-term">ORM</bdi> (نقشه‌بردار شیء–رابطه‌ای) است، ابزاری که شکاف میان دنیای رابطه‌ای پایگاه‌های داده و دنیای اشیاء قابل دستکاری با جاوا را پر می‌کند. توسعه‌دهنده لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] دیگر لایه [<bdi dir="ltr" class="odt-ltr-term">JDBC</bdi>] یا جداول پایگاه داده‌ای را که مایل به استفاده از محتوای آن‌هاست، نمی‌بیند. او تنها نمایش شیءی پایگاه داده را می‌بیند که توسط لایه [<bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi>] ارائه می‌شود. ارتباط بین جداول پایگاه داده و اشیایی که توسط لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] مدیریت می‌شوند، عمدتاً به دو روش برقرار می‌گردد:</p>
+<ul>
+  <li>از طریق فایل‌های پیکربندی از نوع <bdi dir="ltr" class="odt-ltr-term">XML</bdi>
+  </li>
+  <li>از طریق حاشیه‌نویسی‌های جاوا در کد، تکنیکی که تنها از نسخه <bdi dir="ltr" class="odt-ltr-term">JDK 1.5</bdi> به بعد در دسترس است.
+  </li>
+</ul>
+
+<p>لایه [<bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi>] یک لایه انتزاعی است که برای شفافیت هرچه بیشتر طراحی شده است. هدف این است که توسعه‌دهنده‌ای که روی لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] کار می‌کند، کاملاً از اینکه با یک پایگاه داده سر و کار دارد، بی‌خبر باشد. این امر امکان‌پذیر است، به شرطی که خودشان مسئول نوشتن پیکربندی‌ای نباشند که دنیای رابطه‌ای و شیءگرا را به هم پیوند می‌دهد. پیکربندی این پل کار نسبتاً دشواری است و به مقداری تمرین نیاز دارد.</p>
+<p>لایهٔ شیء [4] که منعکس‌کنندهٔ لایهٔ <bdi dir="ltr" class="odt-ltr-term">BD</bdi> است، «زمینهٔ پایداری» نامیده می‌شود. یک لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] مبتنی بر <bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi> عملیات پایداری (<bdi dir="ltr" class="odt-ltr-term">CRUD:</bdi> ایجاد، خواندن، به‌روزرسانی، حذف) را بر روی اشیاء در زمینه پایداری انجام می‌دهد، که <bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi> آن‌ها را به دستورات <bdi dir="ltr" class="odt-ltr-term">SQL</bdi> تبدیل می‌کند که توسط لایه <bdi dir="ltr" class="odt-ltr-term">JDBC</bdi> اجرا می‌شوند. برای عملیات پرس‌وجوی پایگاه داده (<bdi dir="ltr" class="odt-ltr-term">Select</bdi> در <bdi dir="ltr" class="odt-ltr-term">SQL</bdi>)، هایبرنت یک زبان <bdi dir="ltr" class="odt-ltr-term">HQL</bdi> (زبان پرس‌وجوی هایبرنت) در اختیار توسعه‌دهنده قرار می‌دهد تا به جای خود <bdi dir="ltr" class="odt-ltr-term">BD</bdi>، از [4] پرس‌وجو کند.</p>
+<p><bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi> محبوب است اما تسلط بر آن پیچیده است. منحنی یادگیری که اغلب آسان توصیف می‌شود، در واقع بسیار تند است. به محض اینکه با پایگاه‌دادهٔ دارای جداول با روابط یک‌به‌یک یا چند‌به‌چند مواجه شوید، پیکربندی پل رابطه‌ای-شیء کاری نیست که هر تازه‌کاری بتواند از عهده‌اش برآید. خطاهای پیکربندی می‌تواند به برنامه‌های کم‌کارایی منجر شود.</p>
+<p>با توجه به موفقیت محصولات <bdi dir="ltr" class="odt-ltr-term">ORM</bdi>، شرکت سان، خالق جاوا، تصمیم گرفت یک لایه <bdi dir="ltr" class="odt-ltr-term">ORM</bdi> را از طریق مشخصه‌ای به نام <bdi dir="ltr" class="odt-ltr-term">JPA</bdi> (پایداری جاوا <bdi dir="ltr" class="odt-ltr-term">API</bdi>) استاندارد کند، که همزمان با جاوا ۵ منتشر شد. مقررات <bdi dir="ltr" class="odt-ltr-term">JPA</bdi> توسط محصولات مختلفی پیاده‌سازی شده است: <strong><bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi></strong>، <strong><bdi dir="ltr" class="odt-ltr-term">Toplink</bdi>، <bdi dir="ltr" class="odt-ltr-term">EclipseLink</bdi>، <bdi dir="ltr" class="odt-ltr-term">OpenJpa</bdi> و غیره.</strong> با <bdi dir="ltr" class="odt-ltr-term">JPA</bdi>، معماری قبلی به شکل زیر درمی‌آید:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000007BC0000012E769EA268.png" width="680" height="104" style="display:inline-block; margin:4px;width:17.999cm;height:2.745cm;" class="odt-zoomable" data-zoom-src="images/10000000000007BC0000012E769EA268.png" /></td></tr></table>
+
+<p>لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] اکنون با مشخصه <bdi dir="ltr" class="odt-ltr-term">JPA</bdi>، که مجموعه‌ای از رابط‌ها است، تعامل دارد. این امر استانداردسازی بیشتری را برای توسعه‌دهنده به ارمغان آورده است. پیش از این، اگر آن‌ها لایه <bdi dir="ltr" class="odt-ltr-term">ORM</bdi> خود را تغییر می‌دادند، مجبور بودند لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] خود را نیز تغییر دهند، لایه‌ای که برای تعامل با یک <bdi dir="ltr" class="odt-ltr-term">ORM</bdi> خاص نوشته شده بود. اکنون، آن‌ها یک لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] خواهند نوشت که با یک لایه <bdi dir="ltr" class="odt-ltr-term">JPA</bdi> تعامل خواهد داشت. صرف‌نظر از اینکه کدام محصول این لایه را پیاده‌سازی کند، رابط لایه <bdi dir="ltr" class="odt-ltr-term">JPA</bdi> که به لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] ارائه می‌شود، یکسان باقی می‌ماند.</p>
+<p>در این سند، ما از یک لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] مبتنی بر یک لایه <bdi dir="ltr" class="odt-ltr-term">JPA/Hibernate</bdi> یا <bdi dir="ltr" class="odt-ltr-term">JPA/EclipseLink</bdi> استفاده خواهیم کرد. علاوه بر این، ما از چارچوب <bdi dir="ltr" class="odt-ltr-term">Spring 2.8</bdi> برای پیوند دادن این لایه‌ها به یکدیگر استفاده خواهیم کرد.</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000008410000017C07262FF8.png" width="680" height="122" style="display:inline-block; margin:4px;width:17.999cm;height:3.237cm;" class="odt-zoomable" data-zoom-src="images/10000000000008410000017C07262FF8.png" /></td></tr></table>
+
+<p>مزیت بزرگ <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> این است که امکان پیوند لایه‌ها را از طریق پیکربندی فراهم می‌کند، نه در کد. بنابراین، اگر <bdi dir="ltr" class="odt-ltr-term">JPA</bdi> /  <bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi> باید با یک پیاده‌سازی از <bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi> بدون <bdi dir="ltr" class="odt-ltr-term">JPA</bdi> جایگزین شود—برای مثال، به این دلیل که برنامه در یک محیط <bdi dir="ltr" class="odt-ltr-term">JDK 1.4</bdi> اجرا می‌شود که از <bdi dir="ltr" class="odt-ltr-term">JPA</bdi> پشتیبانی نمی‌کند— این تغییر در پیاده‌سازی لایه [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] هیچ تأثیری بر کد لایه [<bdi dir="ltr" class="odt-ltr-term">métier</bdi>] ندارد. تنها فایل پیکربندی <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> که لایه‌ها را به هم متصل می‌کند، نیاز به اصلاح دارد.</p>
+<p>با جاوا <bdi dir="ltr" class="odt-ltr-term">EE</bdi> 5، راه‌حل دیگری در دسترس است: پیاده‌سازی لایه‌های [<bdi dir="ltr" class="odt-ltr-term">metier</bdi>] و [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] با استفاده از <bdi dir="ltr" class="odt-ltr-term">EJB3</bdi> (نسخه 3 <bdi dir="ltr" class="odt-ltr-term">Enterprise Java Bean</bdi>):</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000008360000018F24F4901E.png" width="680" height="129" style="display:inline-block; margin:4px;width:17.999cm;height:3.417cm;" class="odt-zoomable" data-zoom-src="images/10000000000008360000018F24F4901E.png" /></td></tr></table>
+
+<p>خواهیم دید که این راه‌حل تفاوت چندانی با راه‌حل مبتنی بر <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> ندارد. محیط <bdi dir="ltr" class="odt-ltr-term">Java EE5</bdi> بر روی سرورهای برنامه‌ای موسوم به <bdi dir="ltr" class="odt-ltr-term">Application Server</bdi> مانند <bdi dir="ltr" class="odt-ltr-term">Sun Application Server</bdi> 9.x (<bdi dir="ltr" class="odt-ltr-term">Glassfish</bdi>) در دسترس است، سرور برنامه‌های کاربردی <bdi dir="ltr" class="odt-ltr-term">JBoss</bdi>، <bdi dir="ltr" class="odt-ltr-term">Oracle Container for Java</bdi> (<bdi dir="ltr" class="odt-ltr-term">OC4J</bdi>) و غیره. یک سرور برنامه‌های کاربردی در اصل یک سرور برنامه‌های کاربردی وب است. همچنین محیط‌های به اصطلاح «استاندارد مستقل» (<bdi dir="ltr" class="odt-ltr-term">stand-alone</bdi>) نیز وجود دارند، <bdi dir="ltr" class="odt-ltr-term">EE</bdi> 5، <bdi dir="ltr" class="odt-ltr-term">c.a.d.</bdi> که می‌توان از آن‌ها خارج از یک سرور برنامه استفاده کرد. این امر در مورد <bdi dir="ltr" class="odt-ltr-term">JBoss</bdi>، <bdi dir="ltr" class="odt-ltr-term">EJB3</bdi> و <bdi dir="ltr" class="odt-ltr-term">OpenEJB</bdi> صدق می‌کند.</p>
+<p>در محیط <bdi dir="ltr" class="odt-ltr-term">EE5</bdi>، لایه‌ها توسط اشیایی به نام <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> (<bdi dir="ltr" class="odt-ltr-term">Enterprise Java Beans</bdi>) پیاده‌سازی می‌شوند. در نسخه‌های قبلی <bdi dir="ltr" class="odt-ltr-term">EE</bdi>، <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> (<bdi dir="ltr" class="odt-ltr-term">EJB</bdi> و 2.x) پیاده‌سازی و تست آن‌ها دشوار تلقی می‌شد و گاهی عملکرد ضعیفی داشتند. تفاوتی بین «اِنتیتی» <bdi dir="ltr" class="odt-ltr-term">EJB2.x</bdi> و «سشن» <bdi dir="ltr" class="odt-ltr-term">EJB2.x</bdi> قائل می‌شوند. به طور خلاصه، یک «اِنتیتی» <bdi dir="ltr" class="odt-ltr-term">EJB2.x</bdi> نمایانگر یک سطر در یک جدول پایگاه داده است، در حالی که یک «سِشن» <bdi dir="ltr" class="odt-ltr-term">EJB2.x</bdi> ابجکتی است که برای پیاده‌سازی لایه‌های [<bdi dir="ltr" class="odt-ltr-term">metier</bdi>] استفاده می‌شود، لایه‌های [<bdi dir="ltr" class="odt-ltr-term">DAO</bdi>] یک معماری چندلایه. یکی از انتقادات اصلی که به لایه‌هایی که با <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> پیاده‌سازی شده‌اند وارد می‌شود این است که آنها فقط می‌توانند در داخل کانتینرهای <bdi dir="ltr" class="odt-ltr-term">EJB</bdi>، سرویسی که توسط محیط <bdi dir="ltr" class="odt-ltr-term">EE</bdi> ارائه می‌شود، استفاده شوند. این محیط که راه‌اندازی آن نسبت به محیط <bdi dir="ltr" class="odt-ltr-term">SE</bdi> (ویرایش استاندارد) پیچیده‌تر است، ممکن است توسعه‌دهندگان را از انجام تست‌های مکرر دلسرد کند. با این وجود، محیط‌های توسعه جاوایی وجود دارند که با خودکارسازی استقرار <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> بر روی سرور، استفاده از یک سرور برنامه را ساده می‌کنند: ایکلپس، نت‌بینز، <bdi dir="ltr" class="odt-ltr-term">JDeveloper</bdi>، <bdi dir="ltr" class="odt-ltr-term">IntelliJ</bdi> و <bdi dir="ltr" class="odt-ltr-term">IDEA.</bdi> در اینجا از نت‌بینز ۶.۸ و سرور برنامه‌ای گلس‌فیش نسخه ۳ استفاده خواهیم کرد.</p>
+<p>چارچوب <strong><bdi dir="ltr" class="odt-ltr-term">Spring</bdi></strong> در پاسخ به پیچیدگی <bdi dir="ltr" class="odt-ltr-term">EJB2</bdi> توسعه یافت. در یک محیط <bdi dir="ltr" class="odt-ltr-term">SE</bdi>، <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> تعداد قابل توجهی از خدماتی را که معمولاً توسط محیط‌های <bdi dir="ltr" class="odt-ltr-term">EE</bdi> ارائه می‌شوند، فراهم می‌کند. برای مثال، در بخش «پایداری داده‌ها»، اسپرینگ استخرهای اتصال و مدیران تراکنش مورد نیاز برنامه‌های کاربردی را فراهم می‌کند. ظهور اسپرینگ فرهنگ تست واحد را ترویج داده است، که پیاده‌سازی آن در زمینه <bdi dir="ltr" class="odt-ltr-term">SE</bdi> آسان‌تر از زمینه <bdi dir="ltr" class="odt-ltr-term">EE</bdi> شده است. اسپرینگ امکان پیاده‌سازی لایه‌های یک برنامه را با استفاده از اشیاء استاندارد جاوا (<bdi dir="ltr" class="odt-ltr-term">POJO, Plain Old/Ordinary Java Object</bdi>) فراهم می‌کند و این امکان را می‌دهد که این لایه‌ها در زمینه‌ای متفاوت دوباره مورد استفاده قرار گیرند.  در نهایت، این فریم‌ورک ابزارهای شخص ثالث متعددی را به شکلی نسبتاً شفاف یکپارچه می‌کند، به‌ویژه ابزارهای پایداری (<bdi dir="ltr" class="odt-ltr-term">persistence</bdi>) مانند <bdi dir="ltr" class="odt-ltr-term">Hibernate</bdi>، <bdi dir="ltr" class="odt-ltr-term">EclipseLink</bdi>، <bdi dir="ltr" class="odt-ltr-term">iBatis</bdi> و غیره.  </p>
+<p><bdi dir="ltr" class="odt-ltr-term">Java EE5</bdi> برای رفع کاستی‌های مشخصه‌ی <bdi dir="ltr" class="odt-ltr-term">EJB2</bdi> طراحی شد. <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> و 2.x به <bdi dir="ltr" class="odt-ltr-term">EJB3</bdi> تبدیل شده‌اند. این‌ها اشیاء <bdi dir="ltr" class="odt-ltr-term">POJOs</bdi> هستند که با حاشیه‌نویسی‌ها برچسب‌گذاری شده‌اند و وقتی در یک کانتینر <bdi dir="ltr" class="odt-ltr-term">EJB3</bdi> قرار می‌گیرند، به اشیاء ویژه‌ای تبدیل می‌شوند. در داخل این کانتینر، <bdi dir="ltr" class="odt-ltr-term">EJB3</bdi> قادر خواهد بود از خدمات کانتینر (استخر اتصال، مدیر تراکنش و غیره) بهره‌مند شود. خارج از کانتینر <bdi dir="ltr" class="odt-ltr-term">EJB3</bdi>، <bdi dir="ltr" class="odt-ltr-term">EJB3</bdi> به یک شیء معمولی جاوا تبدیل می‌شود. انوتیشن‌های <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> آن نادیده گرفته می‌شوند.</p>
+<p>در بالا، ما <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> و یک کانتینر <bdi dir="ltr" class="odt-ltr-term">EJB3</bdi> را به عنوان یک زیرساخت (فریم‌ورک) احتمالی برای معماری چندلایه خود به تصویر کشیدیم. این زیرساخت است که خدمات مورد نیاز ما را فراهم می‌کند: یک استخر اتصال و یک مدیر تراکنش.</p>
+<ul>
+  <li>با <bdi dir="ltr" class="odt-ltr-term">Spring</bdi>، لایه‌ها با استفاده از <bdi dir="ltr" class="odt-ltr-term">POJOs</bdi> پیاده‌سازی خواهند شد. این لایه‌ها از طریق تزریق وابستگی به این <bdi dir="ltr" class="odt-ltr-term">POJOs</bdi> به خدمات <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> (استخر اتصال، مدیر تراکنش) دسترسی خواهند داشت: هنگامی که این <bdi dir="ltr" class="odt-ltr-term">POJOs</bdi> ساخته می‌شوند، <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> مراجع خدماتی را که به آنها نیاز خواهند داشت تزریق می‌کند.
+  </li>
+  <li>با کانتینر <bdi dir="ltr" class="odt-ltr-term">EJB3</bdi>، لایه‌ها با استفاده از <bdi dir="ltr" class="odt-ltr-term">EJB</bdi> پیاده‌سازی خواهند شد. معماری لایه‌ای که با استفاده از <bdi dir="ltr" class="odt-ltr-term">EJB3</bdi> پیاده‌سازی شده، تفاوت چندانی با معماری پیاده‌سازی‌شده با استفاده از نمونه‌های <bdi dir="ltr" class="odt-ltr-term">POJO</bdi> ایجادشده توسط <bdi dir="ltr" class="odt-ltr-term">Spring</bdi> ندارد. شباهت‌های زیادی خواهیم یافت.
+  </li>
+</ul>
+
+<ul>
+  <li>در نهایت، مثالی از یک برنامه وب چندلایه را ارائه خواهیم داد:
+  </li>
+</ul>
+
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000082A000001A616D6D841.png" width="680" height="137" style="display:inline-block; margin:4px;width:17.999cm;height:3.634cm;" class="odt-zoomable" data-zoom-src="images/100000000000082A000001A616D6D841.png" /></td></tr></table>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        این آموزش-دوره، نوشته شده توسط <strong>سرژ تاھِ</strong>، در دسترس عموم قرار گرفته است تحت شرایط <em>اعلام نام – عدم استفاده تجاری – اشتراک گذاری مساوی 3.0 بدون تغییر</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
